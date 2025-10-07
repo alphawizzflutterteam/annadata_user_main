@@ -17,7 +17,7 @@
     </queries>
     <application
         android:icon="@mipmap/ic_launcher"
-        android:label="annadata"
+        android:label="Krishi Seva"
         android:requestLegacyExternalStorage="true"
         android:usesCleartextTraffic="true"
         >

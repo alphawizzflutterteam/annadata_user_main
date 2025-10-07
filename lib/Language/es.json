@@ -7,6 +7,7 @@
   "PRIVACY" : "Política de privacidad ",
   "TERM" : "Términos y condiciones ",
   "FAQS" : "Fai ",
+  "WITHDRAW": "Retirar",
   "ABOUT_LBL" : "Acerca de Nosotros ",
   "LOGOUT" : "Cierre ",
   "ALL_CAT" : "Todas las categorías ",
@@ -340,5 +341,19 @@
   "MIN_CART_AMT" : "Su importe es inferior al importe mínimo del pedido ",
   "SEarchHint" : "Buscar el producto deseado ",
   "WRONGOTP" : "OTP incorrecto.  Por favor, compruebe su OTP ",
-  "CART_OUT_OF_STOCK_MSG" : "Algunos de los productos están fuera de stock.  Añada estos productos en la operación de guardar más tarde o elimine del carro."
+  "CART_OUT_OF_STOCK_MSG" : "Algunos de los productos están fuera de stock.  Añada estos productos en la operación de guardar más tarde o elimine del carro.",
+  "AVAILABLE_BALANCE": "Saldo disponible",
+  "SELECT_WITHDRAW": "Seleccionar método de retiro",
+  "UPI_SECTION": "UPI",
+  "BANK_SECTION": "Banco",
+  "ACCOUNT_HOLDER_NAME": "Nombre del titular de la cuenta",
+  "ACCOUNT_NUMBER": "Número de cuenta",
+  "IFSC_CODE": "Código IFSC",
+  "BANK_NAME": "Nombre del banco",
+  "REMARK": "Observación (opcional)",
+  "ACCOUNT_TYPE": "Tipo de cuenta",
+  "SELECT_ACCOUNT_TYPE": "Seleccionar tipo de cuenta",
+  "ADD_ADDITIONAL": "Cualquier información adicional...",
+  "SELECT_METHOD": "Seleccionar método",
+  "ENTER_AMOUNT": "Introducir cantidad"
 }

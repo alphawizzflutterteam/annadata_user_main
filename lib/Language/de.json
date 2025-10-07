@@ -7,6 +7,7 @@
   "PRIVACY" : "Privacybeleid ",
   "TERM" : "Term & Voorwaarden ",
   "FAQS" : "Faqs ",
+  "WITHDRAW": "Abheben",
   "ABOUT_LBL" : "Over ons ",
   "LOGOUT" : "Afmelden ",
   "ALL_CAT" : "Alle categorieën ",
@@ -340,5 +341,19 @@
   "MIN_CART_AMT" : "Uw bedrag is lager dan minimum bestelbedrag ",
   "SEarchHint" : "Zoek naar gewenste product ",
   "WRONGOTP" : "Verkeerde OTP.  Controleer uw OTP ",
-  "CART_OUT_OF_STOCK_MSG" : "Sommige producten zijn uit voorraad.  Voeg dit product toe in opslaan in later of verwijderen uit winkelwagen ..!"
+  "CART_OUT_OF_STOCK_MSG" : "Sommige producten zijn uit voorraad.  Voeg dit product toe in opslaan in later of verwijderen uit winkelwagen ..!",
+  "AVAILABLE_BALANCE": "Verfügbares Guthaben",
+  "SELECT_WITHDRAW": "Auszahlungsmethode wählen",
+  "UPI_SECTION": "UPI",
+  "BANK_SECTION": "Bank",
+  "ACCOUNT_HOLDER_NAME": "Kontoinhabername",
+  "ACCOUNT_NUMBER": "Kontonummer",
+  "IFSC_CODE": "IFSC-Code",
+  "BANK_NAME": "Bankname",
+  "REMARK": "Bemerkung (optional)",
+  "ACCOUNT_TYPE": "Kontotyp",
+  "SELECT_ACCOUNT_TYPE": "Kontotyp auswählen",
+  "ADD_ADDITIONAL": "Zusätzliche Informationen...",
+  "SELECT_METHOD": "Methode auswählen",
+  "ENTER_AMOUNT": "Betrag eingeben"
 }

@@ -39,12 +39,12 @@ void main() async {
   // ));
   SharedPreferences prefs = await SharedPreferences.getInstance();
   // getToken(){
-    FirebaseMessaging.instance.getToken().then((value) {
-      String  fcmToken = value!;
+  FirebaseMessaging.instance.getToken().then((value) {
+    String fcmToken = value!;
 
-      print("fcm is ${fcmToken}");
-    });
- // }
+    print("fcm is ${fcmToken}");
+  });
+  // }
   runApp(
     ChangeNotifierProvider<ThemeNotifier>(
       create: (BuildContext context) {
@@ -147,13 +147,13 @@ class _MyAppState extends State<MyApp> {
             locale: _locale,
             supportedLocales: [
               Locale("en", "US"),
-              Locale("zh", "CN"),
-              Locale("es", "ES"),
+              // Locale("zh", "CN"),
+              // Locale("es", "ES"),
               Locale("hi", "IN"),
-              Locale("ar", "DZ"),
-              Locale("ru", "RU"),
-              Locale("ja", "JP"),
-              Locale("de", "DE")
+              // Locale("ar", "DZ"),
+              // Locale("ru", "RU"),
+              // Locale("ja", "JP"),
+              // Locale("de", "DE")
             ],
             localizationsDelegates: [
               CountryLocalizations.delegate,
@@ -196,10 +196,9 @@ class _MyAppState extends State<MyApp> {
             debugShowCheckedModeBanner: false,
             initialRoute: '/',
             routes: {
-             '/': (context) => Splash(),
+              '/': (context) => Splash(),
               //'/': (context) => SignUp(),
-             '/home': (context) =>Dashboard(),
-
+              '/home': (context) => Dashboard(),
             },
             darkTheme: ThemeData(
               canvasColor: colors.darkColor,

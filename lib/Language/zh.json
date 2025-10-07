@@ -12,6 +12,7 @@
   "ALL_CAT" : "所有类别",
   "ADD_CART" : "添加到 CART",
   "CART" : "推车",
+  "WITHDRAW": "提现",
   "FILTER" : "过滤依据",
   "SORT_BY" : "排序依据",
   "F_NEWEST" : "最新的第一个",
@@ -340,5 +341,19 @@
   "MIN_CART_AMT" : "您的金额低于最低订单金额",
   "SEarchHint" : "搜索期望的产品",
   "WRONGOTP" : "错误的 OTP。 请检查您的 OTP",
-  "CART_OUT_OF_STOCK_MSG" : "有些产品是库存不足的。 请在稍后保存或从购物车中除去这些产品。!"
+  "CART_OUT_OF_STOCK_MSG" : "有些产品是库存不足的。 请在稍后保存或从购物车中除去这些产品。!",
+  "AVAILABLE_BALANCE": "可用余额",
+  "SELECT_WITHDRAW": "选择提现方式",
+  "UPI_SECTION": "统一支付接口 (UPI)",
+  "BANK_SECTION": "银行",
+  "ACCOUNT_HOLDER_NAME": "账户持有人姓名",
+  "ACCOUNT_NUMBER": "账户号码",
+  "IFSC_CODE": "IFSC代码",
+  "BANK_NAME": "银行名称",
+  "REMARK": "备注（可选）",
+  "ACCOUNT_TYPE": "账户类型",
+  "SELECT_ACCOUNT_TYPE": "选择账户类型",
+  "ADD_ADDITIONAL": "任何附加信息...",
+  "SELECT_METHOD": "选择方式",
+  "ENTER_AMOUNT": "输入金额"
 }

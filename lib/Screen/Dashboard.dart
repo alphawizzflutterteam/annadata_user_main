@@ -48,7 +48,7 @@ class _HomePageState extends State<Dashboard> with TickerProviderStateMixin {
     super.initState();
     initDynamicLinks();
     _tabController = TabController(
-      length: 5,
+      length: 4,
       vsync: this,
     );
 
@@ -59,7 +59,7 @@ class _HomePageState extends State<Dashboard> with TickerProviderStateMixin {
       () {
         Future.delayed(Duration(seconds: 0)).then(
           (value) {
-            if (_tabController.index == 3) {
+            if (_tabController.index == 2) {
               if (CUR_USERID == null) {
                 Navigator.push(
                   context,
@@ -83,7 +83,7 @@ class _HomePageState extends State<Dashboard> with TickerProviderStateMixin {
   }
 
   void initDynamicLinks() async {
-   /* FirebaseDynamicLinks.instance.onLink(
+    /* FirebaseDynamicLinks.instance.onLink(
         onSuccess: (PendingDynamicLinkData? dynamicLink) async {
       final Uri? deepLink = dynamicLink?.link;
 
@@ -122,7 +122,6 @@ class _HomePageState extends State<Dashboard> with TickerProviderStateMixin {
     }*/
   }
 
-
   Future<void> getProduct(String id, int index, int secPos, bool list) async {
     String pin = context.read<UserProvider>().curPincode;
     _isNetworkAvail = await isNetworkAvailable();
@@ -130,7 +129,7 @@ class _HomePageState extends State<Dashboard> with TickerProviderStateMixin {
       try {
         var parameter = {
           ID: id,
-          ZIPCODE:pin,
+          ZIPCODE: pin,
         };
 
         // if (CUR_USERID != null) parameter[USER_ID] = CUR_USERID;
@@ -187,18 +186,14 @@ class _HomePageState extends State<Dashboard> with TickerProviderStateMixin {
                 content: Text("Are you sure you want to exit?"),
                 actions: <Widget>[
                   ElevatedButton(
-                    style: ElevatedButton.styleFrom(
-                        primary: colors.primary
-                    ),
+                    style: ElevatedButton.styleFrom(primary: colors.primary),
                     child: Text("YES"),
                     onPressed: () {
                       SystemNavigator.pop();
                     },
                   ),
                   ElevatedButton(
-                    style: ElevatedButton.styleFrom(
-                        primary: colors.primary
-                    ),
+                    style: ElevatedButton.styleFrom(primary: colors.primary),
                     child: Text("NO"),
                     onPressed: () {
                       Navigator.of(context).pop();
@@ -206,8 +201,7 @@ class _HomePageState extends State<Dashboard> with TickerProviderStateMixin {
                   )
                 ],
               );
-            }
-        );
+            });
         // if (_tabController.index != 0) {
         //   _tabController.animateTo(0);
         //   return false;
@@ -223,7 +217,7 @@ class _HomePageState extends State<Dashboard> with TickerProviderStateMixin {
             children: [
               HomePage(),
               AllCategory(),
-              Sale(),
+              // Sale(),
               Cart(
                 fromBottom: true,
               ),
@@ -241,20 +235,20 @@ class _HomePageState extends State<Dashboard> with TickerProviderStateMixin {
     String? title;
     if (_selBottom == 1)
       title = getTranslated(context, 'CATEGORY');
+    // else if (_selBottom == 2)
+    //   title = getTranslated(context, 'OFFER');
     else if (_selBottom == 2)
-      title = getTranslated(context, 'OFFER');
-    else if (_selBottom == 3)
       title = getTranslated(context, 'MYBAG');
-    else if (_selBottom == 4) title = getTranslated(context, 'PROFILE');
+    else if (_selBottom == 3) title = getTranslated(context, 'PROFILE');
 
     return AppBar(
       centerTitle: _selBottom == 0 ? true : false,
       title: _selBottom == 0
           ? Image.asset(
-              'assets/images/titleicon.png',
+              'assets/images/homelogo.png',
               //height: 40,
               //   width: 200,
-              height: 65,
+              height: 48,
               // width: 45,
             )
           : Text(
@@ -355,7 +349,7 @@ class _HomePageState extends State<Dashboard> with TickerProviderStateMixin {
           ),
           child: TabBar(
             onTap: (_) {
-              if (_tabController.index == 3) {
+              if (_tabController.index == 2) {
                 if (CUR_USERID == null) {
                   Navigator.push(
                     context,
@@ -395,25 +389,25 @@ class _HomePageState extends State<Dashboard> with TickerProviderStateMixin {
                 text:
                     _selBottom == 1 ? getTranslated(context, 'category') : null,
               ),
-              Tab(
-                icon: _selBottom == 2
-                    ? SvgPicture.asset(
-                        imagePath + "sale02.svg",
-                        color: colors.primary,
-                      )
-                    : SvgPicture.asset(
-                        imagePath + "sale.svg",
-                        color: colors.primary,
-                      ),
-                text: _selBottom == 2 ? getTranslated(context, 'SALE') : null,
-              ),
+              // Tab(
+              //   icon: _selBottom == 2
+              //       ? SvgPicture.asset(
+              //           imagePath + "sale02.svg",
+              //           color: colors.primary,
+              //         )
+              //       : SvgPicture.asset(
+              //           imagePath + "sale.svg",
+              //           color: colors.primary,
+              //         ),
+              //   text: _selBottom == 2 ? getTranslated(context, 'SALE') : null,
+              // ),
               Tab(
                 icon: Selector<UserProvider, String>(
                   builder: (context, data, child) {
                     return Stack(
                       children: [
                         Center(
-                          child: _selBottom == 3
+                          child: _selBottom == 2
                               ? SvgPicture.asset(
                                   imagePath + "cart01.svg",
                                   color: colors.primary,
@@ -425,7 +419,7 @@ class _HomePageState extends State<Dashboard> with TickerProviderStateMixin {
                         ),
                         (data != null && data.isNotEmpty && data != "0")
                             ? new Positioned.directional(
-                                bottom: _selBottom == 3 ? 6 : 20,
+                                bottom: _selBottom == 2 ? 6 : 20,
                                 textDirection: Directionality.of(context),
                                 end: 0,
                                 child: Container(
@@ -454,10 +448,10 @@ class _HomePageState extends State<Dashboard> with TickerProviderStateMixin {
                   },
                   selector: (_, homeProvider) => homeProvider.curCartCount,
                 ),
-                text: _selBottom == 3 ? getTranslated(context, 'CART') : null,
+                text: _selBottom == 2 ? getTranslated(context, 'CART') : null,
               ),
               Tab(
-                icon: _selBottom == 4
+                icon: _selBottom == 3
                     ? SvgPicture.asset(
                         imagePath + "profile01.svg",
                         color: colors.primary,
@@ -467,7 +461,7 @@ class _HomePageState extends State<Dashboard> with TickerProviderStateMixin {
                         color: colors.primary,
                       ),
                 text:
-                    _selBottom == 4 ? getTranslated(context, 'ACCOUNT') : null,
+                    _selBottom == 3 ? getTranslated(context, 'ACCOUNT') : null,
               ),
             ],
             indicator: UnderlineTabIndicator(
@@ -475,7 +469,7 @@ class _HomePageState extends State<Dashboard> with TickerProviderStateMixin {
               insets: EdgeInsets.fromLTRB(50.0, 0.0, 50.0, 70.0),
             ),
             labelColor: colors.primary,
-            labelStyle: TextStyle(fontSize: 8 , fontWeight: FontWeight.w600),
+            labelStyle: TextStyle(fontSize: 8, fontWeight: FontWeight.w600),
           ),
         ));
   }

@@ -62,7 +62,7 @@ class _HomePageState extends State<HomePage>
   List<Model> offerImages = [];
 
   final GlobalKey<RefreshIndicatorState> _refreshIndicatorKey =
-  new GlobalKey<RefreshIndicatorState>();
+      new GlobalKey<RefreshIndicatorState>();
 
   //String? curPin;
 
@@ -97,23 +97,23 @@ class _HomePageState extends State<HomePage>
     return Scaffold(
       body: _isNetworkAvail
           ? RefreshIndicator(
-        color: colors.primary,
-        key: _refreshIndicatorKey,
-        onRefresh: _refresh,
-        child: SingleChildScrollView(
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.start,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              _deliverPincode(),
-              _catList(),
-              _slider(),
-              // _section(),
-              _seller()
-            ],
-          ),
-        ),
-      )
+              color: colors.primary,
+              key: _refreshIndicatorKey,
+              onRefresh: _refresh,
+              child: SingleChildScrollView(
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.start,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    _deliverPincode(),
+                    _catList(),
+                    _slider(),
+                    _section(),
+                    _seller()
+                  ],
+                ),
+              ),
+            )
           : noInternet(context),
     );
   }
@@ -134,54 +134,54 @@ class _HomePageState extends State<HomePage>
         return data
             ? sliderLoading()
             : Stack(
-          children: [
-            Container(
-              height: height,
-              width: double.infinity,
-              // margin: EdgeInsetsDirectional.only(top: 10),
-              child: PageView.builder(
-                itemCount: homeSliderList.length,
-                scrollDirection: Axis.horizontal,
-                controller: _controller,
-                physics: AlwaysScrollableScrollPhysics(),
-                onPageChanged: (index) {
-                  context.read<HomeProvider>().setCurSlider(index);
-                },
-                itemBuilder: (BuildContext context, int index) {
-                  return pages[index];
-                },
-              ),
-            ),
-            Positioned(
-              bottom: 0,
-              height: 40,
-              left: 0,
-              width: deviceWidth,
-              child: Row(
-                mainAxisSize: MainAxisSize.max,
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: map<Widget>(
-                  homeSliderList,
-                      (index, url) {
-                    return Container(
-                      width: 8.0,
-                      height: 8.0,
-                      margin: EdgeInsets.symmetric(
-                          vertical: 10.0, horizontal: 2.0),
-                      decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        color: context.read<HomeProvider>().curSlider ==
-                            index
-                            ? Theme.of(context).colorScheme.fontColor
-                            : Theme.of(context).colorScheme.lightBlack,
+                children: [
+                  Container(
+                    height: height,
+                    width: double.infinity,
+                    // margin: EdgeInsetsDirectional.only(top: 10),
+                    child: PageView.builder(
+                      itemCount: homeSliderList.length,
+                      scrollDirection: Axis.horizontal,
+                      controller: _controller,
+                      physics: AlwaysScrollableScrollPhysics(),
+                      onPageChanged: (index) {
+                        context.read<HomeProvider>().setCurSlider(index);
+                      },
+                      itemBuilder: (BuildContext context, int index) {
+                        return pages[index];
+                      },
+                    ),
+                  ),
+                  Positioned(
+                    bottom: 0,
+                    height: 40,
+                    left: 0,
+                    width: deviceWidth,
+                    child: Row(
+                      mainAxisSize: MainAxisSize.max,
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: map<Widget>(
+                        homeSliderList,
+                        (index, url) {
+                          return Container(
+                            width: 8.0,
+                            height: 8.0,
+                            margin: EdgeInsets.symmetric(
+                                vertical: 10.0, horizontal: 2.0),
+                            decoration: BoxDecoration(
+                              shape: BoxShape.circle,
+                              color: context.read<HomeProvider>().curSlider ==
+                                      index
+                                  ? Theme.of(context).colorScheme.fontColor
+                                  : Theme.of(context).colorScheme.lightBlack,
+                            ),
+                          );
+                        },
                       ),
-                    );
-                  },
-                ),
-              ),
-            ),
-          ],
-        );
+                    ),
+                  ),
+                ],
+              );
       },
       selector: (_, homeProvider) => homeProvider.sliderLoading,
     );
@@ -189,7 +189,7 @@ class _HomePageState extends State<HomePage>
 
   void _animateSlider() {
     Future.delayed(Duration(seconds: 30)).then(
-          (_) {
+      (_) {
         if (mounted) {
           int nextPage = _controller.hasClients
               ? _controller.page!.round() + 1
@@ -201,406 +201,406 @@ class _HomePageState extends State<HomePage>
           if (_controller.hasClients)
             _controller
                 .animateToPage(nextPage,
-                duration: Duration(milliseconds: 200), curve: Curves.linear)
+                    duration: Duration(milliseconds: 200), curve: Curves.linear)
                 .then((_) => _animateSlider());
         }
       },
     );
   }
 
-  // _singleSection(int index) {
-  //   Color back;
-  //   int pos = index % 5;
-  //   if (pos == 0)
-  //     back = Theme.of(context).colorScheme.back1;
-  //   else if (pos == 1)
-  //     back = Theme.of(context).colorScheme.back2;
-  //   else if (pos == 2)
-  //     back = Theme.of(context).colorScheme.back3;
-  //   else if (pos == 3)
-  //     back = Theme.of(context).colorScheme.back4;
-  //   else
-  //     back = Theme.of(context).colorScheme.back5;
-  //
-  //   return sectionList[index].productList!.length > 0
-  //       ? Column(
-  //     mainAxisSize: MainAxisSize.min,
-  //     children: <Widget>[
-  //       Padding(
-  //         padding: const EdgeInsets.only(top: 8.0),
-  //         child: Column(
-  //           mainAxisSize: MainAxisSize.min,
-  //           children: <Widget>[
-  //             _getHeading(sectionList[index].title ?? "", index),
-  //             _getSection(index),
-  //           ],
-  //         ),
-  //       ),
-  //       offerImages.length > index ? _getOfferImage(index) : Container(),
-  //     ],
-  //   )
-  //       : Container();
-  // }
+  _singleSection(int index) {
+    Color back;
+    int pos = index % 5;
+    if (pos == 0)
+      back = Theme.of(context).colorScheme.back1;
+    else if (pos == 1)
+      back = Theme.of(context).colorScheme.back2;
+    else if (pos == 2)
+      back = Theme.of(context).colorScheme.back3;
+    else if (pos == 3)
+      back = Theme.of(context).colorScheme.back4;
+    else
+      back = Theme.of(context).colorScheme.back5;
 
-  // _getHeading(String title, int index) {
-  //   return Column(
-  //     crossAxisAlignment: CrossAxisAlignment.start,
-  //     children: [
-  //       Padding(
-  //         padding: const EdgeInsets.only(right: 20.0),
-  //         child: Stack(
-  //           clipBehavior: Clip.none,
-  //           alignment: Alignment.centerRight,
-  //           children: <Widget>[
-  //             Container(
-  //               decoration: BoxDecoration(
-  //                 borderRadius: BorderRadius.only(
-  //                   topLeft: Radius.circular(20),
-  //                   topRight: Radius.circular(20),
-  //                 ),
-  //                 color: colors.yellow,
-  //               ),
-  //               padding: EdgeInsetsDirectional.only(
-  //                   start: 10, bottom: 3, top: 3, end: 10),
-  //               child: Text(
-  //                 title,
-  //                 style: Theme.of(context)
-  //                     .textTheme
-  //                     .subtitle2!
-  //                     .copyWith(color: colors.blackTemp),
-  //                 maxLines: 1,
-  //                 overflow: TextOverflow.ellipsis,
-  //               ),
-  //             ),
-  //             /*   Positioned(
-  //                 // clipBehavior: Clip.hardEdge,
-  //                 // margin: EdgeInsets.symmetric(horizontal: 20),
-  //
-  //                 right: -14,
-  //                 child: SvgPicture.asset("assets/images/eshop.svg"))*/
-  //           ],
-  //         ),
-  //       ),
-  //       Padding(
-  //         padding: const EdgeInsets.symmetric(vertical: 5.0, horizontal: 10),
-  //         child: Row(
-  //           mainAxisAlignment: MainAxisAlignment.spaceBetween,
-  //           children: [
-  //             Expanded(
-  //               child: Text(sectionList[index].shortDesc ?? "",
-  //                   style: Theme.of(context).textTheme.subtitle1!.copyWith(
-  //                       color: Theme.of(context).colorScheme.fontColor)),
-  //             ),
-  //             TextButton(
-  //               style: TextButton.styleFrom(
-  //                   minimumSize: Size.zero, // <
-  //                   backgroundColor: (Theme.of(context).colorScheme.white),
-  //                   padding: EdgeInsets.symmetric(horizontal: 10, vertical: 5)),
-  //               child: Text(
-  //                 getTranslated(context, 'SHOP_NOW')!,
-  //                 style: Theme.of(context).textTheme.caption!.copyWith(
-  //                     color: Theme.of(context).colorScheme.fontColor,
-  //                     fontWeight: FontWeight.bold),
-  //               ),
-  //               onPressed: () {
-  //                 SectionModel model = sectionList[index];
-  //                 Navigator.push(
-  //                   context,
-  //                   MaterialPageRoute(
-  //                     builder: (context) => SectionList(
-  //                       index: index,
-  //                       section_model: model,
-  //                     ),
-  //                   ),
-  //                 );
-  //               },
-  //             ),
-  //           ],
-  //         ),
-  //       ),
-  //     ],
-  //   );
-  // }
+    return sectionList[index].productList!.length > 0
+        ? Column(
+            mainAxisSize: MainAxisSize.min,
+            children: <Widget>[
+              Padding(
+                padding: const EdgeInsets.only(top: 8.0),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: <Widget>[
+                    _getHeading(sectionList[index].title ?? "", index),
+                    _getSection(index),
+                  ],
+                ),
+              ),
+              offerImages.length > index ? _getOfferImage(index) : Container(),
+            ],
+          )
+        : Container();
+  }
 
-  // _getOfferImage(index) {
-  //   return Padding(
-  //     padding: const EdgeInsets.symmetric(horizontal: 10.0),
-  //     child: InkWell(
-  //       child: FadeInImage(
-  //         fit: BoxFit.contain,
-  //         fadeInDuration: Duration(milliseconds: 150),
-  //         image: CachedNetworkImageProvider(offerImages[index].image!),
-  //         width: double.maxFinite,
-  //         imageErrorBuilder: (context, error, stackTrace) => erroWidget(50),
-  //
-  //         // errorWidget: (context, url, e) => placeHolder(50),
-  //         placeholder: AssetImage(
-  //           "assets/images/sliderph.png",
-  //         ),
-  //       ),
-  //       onTap: () {
-  //         if (offerImages[index].type == "products") {
-  //           Product? item = offerImages[index].list;
-  //
-  //           Navigator.push(
-  //             context,
-  //             PageRouteBuilder(
-  //               //transitionDuration: Duration(seconds: 1),
-  //               pageBuilder: (_, __, ___) =>
-  //                   ProductDetail(model: item, secPos: 0, index: 0, list: true
-  //                     //  title: sectionList[secPos].title,
-  //                   ),
-  //             ),
-  //           );
-  //         } else if (offerImages[index].type == "categories") {
-  //           Product item = offerImages[index].list;
-  //           if (item.subList == null || item.subList!.length == 0) {
-  //             Navigator.push(
-  //               context,
-  //               MaterialPageRoute(
-  //                 builder: (context) => ProductList(
-  //                   name: item.name,
-  //                   id: item.id,
-  //                   tag: false,
-  //                   fromSeller: false,
-  //                 ),
-  //               ),
-  //             );
-  //           } else {
-  //             Navigator.push(
-  //               context,
-  //               MaterialPageRoute(
-  //                 builder: (context) => SubCategory(
-  //                   title: item.name!,
-  //                   subList: item.subList,
-  //                 ),
-  //               ),
-  //             );
-  //           }
-  //         }
-  //       },
-  //     ),
-  //   );
-  // }
+  _getHeading(String title, int index) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Padding(
+          padding: const EdgeInsets.only(right: 20.0),
+          child: Stack(
+            clipBehavior: Clip.none,
+            alignment: Alignment.centerRight,
+            children: <Widget>[
+              Container(
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.only(
+                    topLeft: Radius.circular(20),
+                    topRight: Radius.circular(20),
+                  ),
+                  color: colors.yellow,
+                ),
+                padding: EdgeInsetsDirectional.only(
+                    start: 10, bottom: 3, top: 3, end: 10),
+                child: Text(
+                  title,
+                  style: Theme.of(context)
+                      .textTheme
+                      .subtitle2!
+                      .copyWith(color: colors.blackTemp),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ),
+              /*   Positioned(
+                  // clipBehavior: Clip.hardEdge,
+                  // margin: EdgeInsets.symmetric(horizontal: 20),
 
-  // _getSection(int i) {
-  //   var orient = MediaQuery.of(context).orientation;
-  //
-  //   return sectionList[i].style == DEFAULT
-  //       ? Padding(
-  //     padding: const EdgeInsets.all(15.0),
-  //     child: GridView.count(
-  //       // mainAxisSpacing: 12,
-  //       // crossAxisSpacing: 12,
-  //       padding: EdgeInsetsDirectional.only(top: 5),
-  //       crossAxisCount: 2,
-  //       shrinkWrap: true,
-  //       childAspectRatio: 0.750,
-  //
-  //       //  childAspectRatio: 1.0,
-  //       physics: NeverScrollableScrollPhysics(),
-  //       children:
-  //       //  [
-  //       //   Container(height: 500, width: 1200, color: Colors.red),
-  //       //   Text("hello"),
-  //       //   Container(height: 10, width: 50, color: Colors.green),
-  //       // ]
-  //       List.generate(
-  //         sectionList[i].productList!.length < 4
-  //             ? sectionList[i].productList!.length
-  //             : 4,
-  //             (index) {
-  //           // return Container(
-  //           //   width: 600,
-  //           //   height: 50,
-  //           //   color: Colors.red,
-  //           // );
-  //
-  //           return productItem(i, index, index % 2 == 0 ? true : false);
-  //         },
-  //       ),
-  //     ),
-  //   )
-  //       : sectionList[i].style == STYLE1
-  //       ? sectionList[i].productList!.length > 0
-  //       ? Padding(
-  //     padding: const EdgeInsets.all(15.0),
-  //     child: Row(
-  //       children: [
-  //         Flexible(
-  //           flex: 3,
-  //           fit: FlexFit.loose,
-  //           child: Container(
-  //             height: orient == Orientation.portrait
-  //                 ? deviceHeight! * 0.4
-  //                 : deviceHeight!,
-  //             child: productItem(i, 0, true),
-  //           ),
-  //         ),
-  //         Flexible(
-  //           flex: 2,
-  //           fit: FlexFit.loose,
-  //           child: Column(
-  //             mainAxisSize: MainAxisSize.min,
-  //             children: [
-  //               Container(
-  //                 height: orient == Orientation.portrait
-  //                     ? deviceHeight! * 0.2
-  //                     : deviceHeight! * 0.5,
-  //                 child: productItem(i, 1, false),
-  //               ),
-  //               Container(
-  //                 height: orient == Orientation.portrait
-  //                     ? deviceHeight! * 0.2
-  //                     : deviceHeight! * 0.5,
-  //                 child: productItem(i, 2, false),
-  //               ),
-  //             ],
-  //           ),
-  //         ),
-  //       ],
-  //     ),
-  //   )
-  //       : Container()
-  //       : sectionList[i].style == STYLE2
-  //       ? Padding(
-  //     padding: const EdgeInsets.all(15.0),
-  //     child: Row(
-  //       children: [
-  //         Flexible(
-  //           flex: 2,
-  //           fit: FlexFit.loose,
-  //           child: Column(
-  //             mainAxisSize: MainAxisSize.min,
-  //             children: [
-  //               Container(
-  //                   height: orient == Orientation.portrait
-  //                       ? deviceHeight! * 0.2
-  //                       : deviceHeight! * 0.5,
-  //                   child: productItem(i, 0, true)),
-  //               Container(
-  //                 height: orient == Orientation.portrait
-  //                     ? deviceHeight! * 0.2
-  //                     : deviceHeight! * 0.5,
-  //                 child: productItem(i, 1, true),
-  //               ),
-  //             ],
-  //           ),
-  //         ),
-  //         Flexible(
-  //           flex: 3,
-  //           fit: FlexFit.loose,
-  //           child: Container(
-  //             height: orient == Orientation.portrait
-  //                 ? deviceHeight! * 0.4
-  //                 : deviceHeight,
-  //             child: productItem(i, 2, false),
-  //           ),
-  //         ),
-  //       ],
-  //     ),
-  //   )
-  //       : sectionList[i].style == STYLE3
-  //       ? Padding(
-  //     padding: const EdgeInsets.all(15.0),
-  //     child: Column(
-  //       mainAxisSize: MainAxisSize.min,
-  //       children: [
-  //         Flexible(
-  //           flex: 1,
-  //           fit: FlexFit.loose,
-  //           child: Container(
-  //             height: orient == Orientation.portrait
-  //                 ? deviceHeight! * 0.3
-  //                 : deviceHeight! * 0.6,
-  //             child: productItem(i, 0, false),
-  //           ),
-  //         ),
-  //         Container(
-  //           height: orient == Orientation.portrait
-  //               ? deviceHeight! * 0.2
-  //               : deviceHeight! * 0.5,
-  //           child: Row(
-  //             children: [
-  //               Flexible(
-  //                 flex: 1,
-  //                 fit: FlexFit.loose,
-  //                 child: productItem(i, 1, true),
-  //               ),
-  //               Flexible(
-  //                 flex: 1,
-  //                 fit: FlexFit.loose,
-  //                 child: productItem(i, 2, true),
-  //               ),
-  //               Flexible(
-  //                 flex: 1,
-  //                 fit: FlexFit.loose,
-  //                 child: productItem(i, 3, false),
-  //               ),
-  //             ],
-  //           ),
-  //         ),
-  //       ],
-  //     ),
-  //   )
-  //       : sectionList[i].style == STYLE4
-  //       ? Padding(
-  //     padding: const EdgeInsets.all(15.0),
-  //     child: Column(
-  //       mainAxisSize: MainAxisSize.min,
-  //       children: [
-  //         Flexible(
-  //             flex: 1,
-  //             fit: FlexFit.loose,
-  //             child: Container(
-  //                 height: orient == Orientation.portrait
-  //                     ? deviceHeight! * 0.25
-  //                     : deviceHeight! * 0.5,
-  //                 child: productItem(i, 0, false))),
-  //         Container(
-  //           height: orient == Orientation.portrait
-  //               ? deviceHeight! * 0.2
-  //               : deviceHeight! * 0.5,
-  //           child: Row(
-  //             children: [
-  //               Flexible(
-  //                 flex: 1,
-  //                 fit: FlexFit.loose,
-  //                 child: productItem(i, 1, true),
-  //               ),
-  //               Flexible(
-  //                 flex: 1,
-  //                 fit: FlexFit.loose,
-  //                 child: productItem(i, 2, false),
-  //               ),
-  //             ],
-  //           ),
-  //         ),
-  //       ],
-  //     ),
-  //   )
-  //       : Padding(
-  //     padding: const EdgeInsets.all(15.0),
-  //     child: GridView.count(
-  //       padding: EdgeInsetsDirectional.only(top: 5),
-  //       crossAxisCount: 2,
-  //       shrinkWrap: true,
-  //       childAspectRatio: 1.2,
-  //       physics: NeverScrollableScrollPhysics(),
-  //       mainAxisSpacing: 0,
-  //       crossAxisSpacing: 0,
-  //       children: List.generate(
-  //         sectionList[i].productList!.length < 6
-  //             ? sectionList[i].productList!.length
-  //             : 6,
-  //             (index) {
-  //           return productItem(
-  //               i, index, index % 2 == 0 ? true : false);
-  //         },
-  //       ),
-  //     ),
-  //   );
-  // }
+                  right: -14,
+                  child: SvgPicture.asset("assets/images/eshop.svg"))*/
+            ],
+          ),
+        ),
+        Padding(
+          padding: const EdgeInsets.symmetric(vertical: 5.0, horizontal: 10),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Expanded(
+                child: Text(sectionList[index].shortDesc ?? "",
+                    style: Theme.of(context).textTheme.subtitle1!.copyWith(
+                        color: Theme.of(context).colorScheme.fontColor)),
+              ),
+              TextButton(
+                style: TextButton.styleFrom(
+                    minimumSize: Size.zero, // <
+                    backgroundColor: (Theme.of(context).colorScheme.white),
+                    padding: EdgeInsets.symmetric(horizontal: 10, vertical: 5)),
+                child: Text(
+                  getTranslated(context, 'SHOP_NOW')!,
+                  style: Theme.of(context).textTheme.caption!.copyWith(
+                      color: Theme.of(context).colorScheme.fontColor,
+                      fontWeight: FontWeight.bold),
+                ),
+                onPressed: () {
+                  SectionModel model = sectionList[index];
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => SectionList(
+                        index: index,
+                        section_model: model,
+                      ),
+                    ),
+                  );
+                },
+              ),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+
+  _getOfferImage(index) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 10.0),
+      child: InkWell(
+        child: FadeInImage(
+          fit: BoxFit.contain,
+          fadeInDuration: Duration(milliseconds: 150),
+          image: CachedNetworkImageProvider(offerImages[index].image!),
+          width: double.maxFinite,
+          imageErrorBuilder: (context, error, stackTrace) => erroWidget(50),
+
+          // errorWidget: (context, url, e) => placeHolder(50),
+          placeholder: AssetImage(
+            "assets/images/sliderph.png",
+          ),
+        ),
+        onTap: () {
+          if (offerImages[index].type == "products") {
+            Product? item = offerImages[index].list;
+
+            Navigator.push(
+              context,
+              PageRouteBuilder(
+                //transitionDuration: Duration(seconds: 1),
+                pageBuilder: (_, __, ___) =>
+                    ProductDetail(model: item, secPos: 0, index: 0, list: true
+                        //  title: sectionList[secPos].title,
+                        ),
+              ),
+            );
+          } else if (offerImages[index].type == "categories") {
+            Product item = offerImages[index].list;
+            if (item.subList == null || item.subList!.length == 0) {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => ProductList(
+                    name: item.name,
+                    id: item.id,
+                    tag: false,
+                    fromSeller: false,
+                  ),
+                ),
+              );
+            } else {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => SubCategory(
+                    title: item.name!,
+                    subList: item.subList,
+                  ),
+                ),
+              );
+            }
+          }
+        },
+      ),
+    );
+  }
+
+  _getSection(int i) {
+    var orient = MediaQuery.of(context).orientation;
+
+    return sectionList[i].style == DEFAULT
+        ? Padding(
+            padding: const EdgeInsets.all(15.0),
+            child: GridView.count(
+              // mainAxisSpacing: 12,
+              // crossAxisSpacing: 12,
+              padding: EdgeInsetsDirectional.only(top: 5),
+              crossAxisCount: 2,
+              shrinkWrap: true,
+              childAspectRatio: 0.750,
+
+              //  childAspectRatio: 1.0,
+              physics: NeverScrollableScrollPhysics(),
+              children:
+                  //  [
+                  //   Container(height: 500, width: 1200, color: Colors.red),
+                  //   Text("hello"),
+                  //   Container(height: 10, width: 50, color: Colors.green),
+                  // ]
+                  List.generate(
+                sectionList[i].productList!.length < 4
+                    ? sectionList[i].productList!.length
+                    : 4,
+                (index) {
+                  // return Container(
+                  //   width: 600,
+                  //   height: 50,
+                  //   color: Colors.red,
+                  // );
+
+                  return productItem(i, index, index % 2 == 0 ? true : false);
+                },
+              ),
+            ),
+          )
+        : sectionList[i].style == STYLE1
+            ? sectionList[i].productList!.length > 0
+                ? Padding(
+                    padding: const EdgeInsets.all(15.0),
+                    child: Row(
+                      children: [
+                        Flexible(
+                          flex: 3,
+                          fit: FlexFit.loose,
+                          child: Container(
+                            height: orient == Orientation.portrait
+                                ? deviceHeight! * 0.4
+                                : deviceHeight!,
+                            child: productItem(i, 0, true),
+                          ),
+                        ),
+                        Flexible(
+                          flex: 2,
+                          fit: FlexFit.loose,
+                          child: Column(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Container(
+                                height: orient == Orientation.portrait
+                                    ? deviceHeight! * 0.2
+                                    : deviceHeight! * 0.5,
+                                child: productItem(i, 1, false),
+                              ),
+                              Container(
+                                height: orient == Orientation.portrait
+                                    ? deviceHeight! * 0.2
+                                    : deviceHeight! * 0.5,
+                                child: productItem(i, 2, false),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+                  )
+                : Container()
+            : sectionList[i].style == STYLE2
+                ? Padding(
+                    padding: const EdgeInsets.all(15.0),
+                    child: Row(
+                      children: [
+                        Flexible(
+                          flex: 2,
+                          fit: FlexFit.loose,
+                          child: Column(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Container(
+                                  height: orient == Orientation.portrait
+                                      ? deviceHeight! * 0.2
+                                      : deviceHeight! * 0.5,
+                                  child: productItem(i, 0, true)),
+                              Container(
+                                height: orient == Orientation.portrait
+                                    ? deviceHeight! * 0.2
+                                    : deviceHeight! * 0.5,
+                                child: productItem(i, 1, true),
+                              ),
+                            ],
+                          ),
+                        ),
+                        Flexible(
+                          flex: 3,
+                          fit: FlexFit.loose,
+                          child: Container(
+                            height: orient == Orientation.portrait
+                                ? deviceHeight! * 0.4
+                                : deviceHeight,
+                            child: productItem(i, 2, false),
+                          ),
+                        ),
+                      ],
+                    ),
+                  )
+                : sectionList[i].style == STYLE3
+                    ? Padding(
+                        padding: const EdgeInsets.all(15.0),
+                        child: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Flexible(
+                              flex: 1,
+                              fit: FlexFit.loose,
+                              child: Container(
+                                height: orient == Orientation.portrait
+                                    ? deviceHeight! * 0.3
+                                    : deviceHeight! * 0.6,
+                                child: productItem(i, 0, false),
+                              ),
+                            ),
+                            Container(
+                              height: orient == Orientation.portrait
+                                  ? deviceHeight! * 0.2
+                                  : deviceHeight! * 0.5,
+                              child: Row(
+                                children: [
+                                  Flexible(
+                                    flex: 1,
+                                    fit: FlexFit.loose,
+                                    child: productItem(i, 1, true),
+                                  ),
+                                  Flexible(
+                                    flex: 1,
+                                    fit: FlexFit.loose,
+                                    child: productItem(i, 2, true),
+                                  ),
+                                  Flexible(
+                                    flex: 1,
+                                    fit: FlexFit.loose,
+                                    child: productItem(i, 3, false),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ],
+                        ),
+                      )
+                    : sectionList[i].style == STYLE4
+                        ? Padding(
+                            padding: const EdgeInsets.all(15.0),
+                            child: Column(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Flexible(
+                                    flex: 1,
+                                    fit: FlexFit.loose,
+                                    child: Container(
+                                        height: orient == Orientation.portrait
+                                            ? deviceHeight! * 0.25
+                                            : deviceHeight! * 0.5,
+                                        child: productItem(i, 0, false))),
+                                Container(
+                                  height: orient == Orientation.portrait
+                                      ? deviceHeight! * 0.2
+                                      : deviceHeight! * 0.5,
+                                  child: Row(
+                                    children: [
+                                      Flexible(
+                                        flex: 1,
+                                        fit: FlexFit.loose,
+                                        child: productItem(i, 1, true),
+                                      ),
+                                      Flexible(
+                                        flex: 1,
+                                        fit: FlexFit.loose,
+                                        child: productItem(i, 2, false),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              ],
+                            ),
+                          )
+                        : Padding(
+                            padding: const EdgeInsets.all(15.0),
+                            child: GridView.count(
+                              padding: EdgeInsetsDirectional.only(top: 5),
+                              crossAxisCount: 2,
+                              shrinkWrap: true,
+                              childAspectRatio: 1.2,
+                              physics: NeverScrollableScrollPhysics(),
+                              mainAxisSpacing: 0,
+                              crossAxisSpacing: 0,
+                              children: List.generate(
+                                sectionList[i].productList!.length < 6
+                                    ? sectionList[i].productList!.length
+                                    : 6,
+                                (index) {
+                                  return productItem(
+                                      i, index, index % 2 == 0 ? true : false);
+                                },
+                              ),
+                            ),
+                          );
+  }
 
   Widget productItem(int secPos, int index, bool pad) {
     if (sectionList[secPos].productList!.length > index) {
@@ -612,15 +612,15 @@ class _HomePageState extends State<HomePage>
             sectionList[secPos].productList![index].prVarientList![0].price!);
       } else {
         double off = double.parse(sectionList[secPos]
-            .productList![index]
-            .prVarientList![0]
-            .price!) -
-            price;
-        offPer = ((off * 100) /
-            double.parse(sectionList[secPos]
                 .productList![index]
                 .prVarientList![0]
-                .price!))
+                .price!) -
+            price;
+        offPer = ((off * 100) /
+                double.parse(sectionList[secPos]
+                    .productList![index]
+                    .prVarientList![0]
+                    .price!))
             .toStringAsFixed(2);
       }
 
@@ -669,7 +669,7 @@ class _HomePageState extends State<HomePage>
                       child: Hero(
                         transitionOnUserGestures: true,
                         tag:
-                        "${sectionList[secPos].productList![index].id}$secPos$index",
+                            "${sectionList[secPos].productList![index].id}$secPos$index",
                         child: FadeInImage(
                           fadeInDuration: Duration(milliseconds: 150),
                           image: CachedNetworkImageProvider(
@@ -710,54 +710,54 @@ class _HomePageState extends State<HomePage>
                 padding: const EdgeInsetsDirectional.only(
                     start: 5.0, bottom: 5, top: 3),
                 child: double.parse(sectionList[secPos]
-                    .productList![index]
-                    .prVarientList![0]
-                    .disPrice!) !=
-                    0
+                            .productList![index]
+                            .prVarientList![0]
+                            .disPrice!) !=
+                        0
                     ? Row(
-                  children: <Widget>[
-                    Text(
-                      double.parse(sectionList[secPos]
-                          .productList![index]
-                          .prVarientList![0]
-                          .disPrice!) !=
-                          0
-                          ? CUR_CURRENCY! +
-                          "" +
-                          sectionList[secPos]
-                              .productList![index]
-                              .prVarientList![0]
-                              .price!
-                          : "",
-                      style: Theme.of(context)
-                          .textTheme
-                          .overline!
-                          .copyWith(
-                          decoration: TextDecoration.lineThrough,
-                          letterSpacing: 0,
-                          fontSize: 15,
-                          fontWeight: FontWeight.bold),
-                    ),
-                    Flexible(
-                      child: Text(
-                        " | " + "$offPer%",
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: Theme.of(context)
-                            .textTheme
-                            .overline!
-                            .copyWith(
-                            color: colors.primary,
-                            letterSpacing: 0,
-                            fontSize: 15,
-                            fontWeight: FontWeight.bold),
-                      ),
-                    ),
-                  ],
-                )
+                        children: <Widget>[
+                          Text(
+                            double.parse(sectionList[secPos]
+                                        .productList![index]
+                                        .prVarientList![0]
+                                        .disPrice!) !=
+                                    0
+                                ? CUR_CURRENCY! +
+                                    "" +
+                                    sectionList[secPos]
+                                        .productList![index]
+                                        .prVarientList![0]
+                                        .price!
+                                : "",
+                            style: Theme.of(context)
+                                .textTheme
+                                .overline!
+                                .copyWith(
+                                    decoration: TextDecoration.lineThrough,
+                                    letterSpacing: 0,
+                                    fontSize: 15,
+                                    fontWeight: FontWeight.bold),
+                          ),
+                          Flexible(
+                            child: Text(
+                              " | " + "$offPer%",
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: Theme.of(context)
+                                  .textTheme
+                                  .overline!
+                                  .copyWith(
+                                      color: colors.primary,
+                                      letterSpacing: 0,
+                                      fontSize: 15,
+                                      fontWeight: FontWeight.bold),
+                            ),
+                          ),
+                        ],
+                      )
                     : Container(
-                  height: 5,
-                ),
+                        height: 5,
+                      ),
               ),
             ],
           ),
@@ -769,8 +769,8 @@ class _HomePageState extends State<HomePage>
                 // transitionDuration: Duration(milliseconds: 150),
                 pageBuilder: (_, __, ___) => ProductDetail(
                     model: model, secPos: secPos, index: index, list: false
-                  //  title: sectionList[secPos].title,
-                ),
+                    //  title: sectionList[secPos].title,
+                    ),
               ),
             );
           },
@@ -780,150 +780,150 @@ class _HomePageState extends State<HomePage>
       return Container();
   }
 
-  // _section() {
-  //   return Selector<HomeProvider, bool>(
-  //     builder: (context, data, child) {
-  //       return data
-  //           ? Container(
-  //         width: double.infinity,
-  //         child: Shimmer.fromColors(
-  //           baseColor: Theme.of(context).colorScheme.simmerBase,
-  //           highlightColor: Theme.of(context).colorScheme.simmerHigh,
-  //           child: sectionLoading(),
-  //         ),
-  //       )
-  //           : ListView.builder(
-  //         padding: EdgeInsets.all(0),
-  //         itemCount: sectionList.length,
-  //         shrinkWrap: true,
-  //         physics: NeverScrollableScrollPhysics(),
-  //         itemBuilder: (context, index) {
-  //           print("here");
-  //           return _singleSection(index);
-  //         },
-  //       );
-  //     },
-  //     selector: (_, homeProvider) => homeProvider.secLoading,
-  //   );
-  // }
+  _section() {
+    return Selector<HomeProvider, bool>(
+      builder: (context, data, child) {
+        return data
+            ? Container(
+                width: double.infinity,
+                child: Shimmer.fromColors(
+                  baseColor: Theme.of(context).colorScheme.simmerBase,
+                  highlightColor: Theme.of(context).colorScheme.simmerHigh,
+                  child: sectionLoading(),
+                ),
+              )
+            : ListView.builder(
+                padding: EdgeInsets.all(0),
+                itemCount: sectionList.length,
+                shrinkWrap: true,
+                physics: NeverScrollableScrollPhysics(),
+                itemBuilder: (context, index) {
+                  print("here");
+                  return _singleSection(index);
+                },
+              );
+      },
+      selector: (_, homeProvider) => homeProvider.secLoading,
+    );
+  }
 
   _catList() {
     return Selector<HomeProvider, bool>(
       builder: (context, data, child) {
         return data
             ? Container(
-            width: double.infinity,
-            child: Shimmer.fromColors(
-                baseColor: Theme.of(context).colorScheme.simmerBase,
-                highlightColor: Theme.of(context).colorScheme.simmerHigh,
-                child: catLoading()))
+                width: double.infinity,
+                child: Shimmer.fromColors(
+                    baseColor: Theme.of(context).colorScheme.simmerBase,
+                    highlightColor: Theme.of(context).colorScheme.simmerHigh,
+                    child: catLoading()))
             : Container(
-          height: 100,
-          padding: const EdgeInsets.only(top: 10, left: 10),
-          child: ListView.builder(
-            itemCount: catList.length < 10 ? catList.length : 10,
-            scrollDirection: Axis.horizontal,
-            shrinkWrap: true,
-            physics: AlwaysScrollableScrollPhysics(),
-            itemBuilder: (context, index) {
-              /*if (index == 0)
+                height: 100,
+                padding: const EdgeInsets.only(top: 10, left: 10),
+                child: ListView.builder(
+                  itemCount: catList.length < 10 ? catList.length : 10,
+                  scrollDirection: Axis.horizontal,
+                  shrinkWrap: true,
+                  physics: AlwaysScrollableScrollPhysics(),
+                  itemBuilder: (context, index) {
+                    /*if (index == 0)
                       return Container();
                     else*/
-              return Padding(
-                padding: const EdgeInsetsDirectional.only(end: 10),
-                child: GestureDetector(
-                  onTap: () async {
-                    if (catList[index].subList == null ||
-                        catList[index].subList!.length == 0) {
-                      await Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                            builder: (context) => ProductList(
-                              name: catList[index].name,
-                              id: catList[index].id,
-                              tag: false,
-                              fromSeller: false,
+                    return Padding(
+                      padding: const EdgeInsetsDirectional.only(end: 10),
+                      child: GestureDetector(
+                        onTap: () async {
+                          if (catList[index].subList == null ||
+                              catList[index].subList!.length == 0) {
+                            await Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                  builder: (context) => ProductList(
+                                    name: catList[index].name,
+                                    id: catList[index].id,
+                                    tag: false,
+                                    fromSeller: false,
+                                  ),
+                                ));
+                          } else {
+                            await Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (context) => SubCategory(
+                                  title: catList[index].name!,
+                                  subList: catList[index].subList,
+                                ),
+                              ),
+                            );
+                          }
+                        },
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.start,
+                          mainAxisSize: MainAxisSize.min,
+                          children: <Widget>[
+                            CircleAvatar(
+                              radius: 30,
+                              backgroundImage: NetworkImage(
+                                "${catList[index].image}",
+                              ),
                             ),
-                          ));
-                    } else {
-                      await Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (context) => SubCategory(
-                            title: catList[index].name!,
-                            subList: catList[index].subList,
-                          ),
+                            // CircleAvatar(
+                            //   child: FadeInImage(
+                            //     fadeInDuration: Duration(milliseconds: 150),
+                            //     image: CachedNetworkImageProvider(
+                            //       catList[index].image!,
+                            //     ),
+                            //     height: 50.0,
+                            //     width: 50.0,
+                            //     fit: BoxFit.contain,
+                            //     imageErrorBuilder:
+                            //         (context, error, stackTrace) =>
+                            //         erroWidget(50),
+                            //     placeholder: placeHolder(50),
+                            //   ),
+                            // ),
+                            // Container(
+                            //   child: Text(
+                            //     catList[index].name!,
+                            //     style: Theme.of(context)
+                            //         .textTheme
+                            //         .caption!
+                            //         .copyWith(
+                            //             color: Theme.of(context)
+                            //                 .colorScheme
+                            //                 .fontColor,
+                            //             fontWeight: FontWeight.w600,
+                            //             fontSize: 10),
+                            //     overflow: TextOverflow.ellipsis,
+                            //     textAlign: TextAlign.center,
+                            //   ),
+                            //   width: 50,
+                            // ),
+                            Container(
+                              child: Text(
+                                catList[index].name!.toUpperCase(),
+                                style: Theme.of(context)
+                                    .textTheme
+                                    .caption!
+                                    .copyWith(
+                                        color: Theme.of(context)
+                                            .colorScheme
+                                            .fontColor,
+                                        fontWeight: FontWeight.w600,
+                                        fontSize: 11),
+                                overflow: TextOverflow.ellipsis,
+                                textAlign: TextAlign.center,
+                                maxLines: 2,
+                              ),
+                              width: 70,
+                            ),
+                          ],
                         ),
-                      );
-                    }
+                      ),
+                    );
                   },
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.start,
-                    mainAxisSize: MainAxisSize.min,
-                    children: <Widget>[
-                      CircleAvatar(
-                        radius: 30,
-                        backgroundImage: NetworkImage(
-                          "${catList[index].image}",
-                        ),
-                      ),
-                      // CircleAvatar(
-                      //   child: FadeInImage(
-                      //     fadeInDuration: Duration(milliseconds: 150),
-                      //     image: CachedNetworkImageProvider(
-                      //       catList[index].image!,
-                      //     ),
-                      //     height: 50.0,
-                      //     width: 50.0,
-                      //     fit: BoxFit.contain,
-                      //     imageErrorBuilder:
-                      //         (context, error, stackTrace) =>
-                      //         erroWidget(50),
-                      //     placeholder: placeHolder(50),
-                      //   ),
-                      // ),
-                      // Container(
-                      //   child: Text(
-                      //     catList[index].name!,
-                      //     style: Theme.of(context)
-                      //         .textTheme
-                      //         .caption!
-                      //         .copyWith(
-                      //             color: Theme.of(context)
-                      //                 .colorScheme
-                      //                 .fontColor,
-                      //             fontWeight: FontWeight.w600,
-                      //             fontSize: 10),
-                      //     overflow: TextOverflow.ellipsis,
-                      //     textAlign: TextAlign.center,
-                      //   ),
-                      //   width: 50,
-                      // ),
-                      Container(
-                        child: Text(
-                          catList[index].name!.toUpperCase(),
-                          style: Theme.of(context)
-                              .textTheme
-                              .caption!
-                              .copyWith(
-                              color: Theme.of(context)
-                                  .colorScheme
-                                  .fontColor,
-                              fontWeight: FontWeight.w600,
-                              fontSize: 11),
-                          overflow: TextOverflow.ellipsis,
-                          textAlign: TextAlign.center,
-                          maxLines: 2,
-                        ),
-                        width: 70,
-                      ),
-                    ],
-                  ),
                 ),
               );
-            },
-          ),
-        );
       },
       selector: (_, homeProvider) => homeProvider.catLoading,
     );
@@ -941,7 +941,7 @@ class _HomePageState extends State<HomePage>
   Future<Null> callApi() async {
     UserProvider user = Provider.of<UserProvider>(context, listen: false);
     SettingProvider setting =
-    Provider.of<SettingProvider>(context, listen: false);
+        Provider.of<SettingProvider>(context, listen: false);
 
     user.setUserId(setting.userId);
 
@@ -951,7 +951,7 @@ class _HomePageState extends State<HomePage>
       getSlider();
       getCat();
       getSeller();
-      // getSection();
+      getSection();
       getOfferImages();
     } else {
       if (mounted)
@@ -1025,39 +1025,38 @@ class _HomePageState extends State<HomePage>
     });
   }
 
-  // void getSection() {
-  //   // Map parameter = {PRODUCT_LIMIT: "5", PRODUCT_OFFSET: "6"};
-  //   Map parameter = {PRODUCT_LIMIT: "5"};
-  //
-  //   if (CUR_USERID != null) parameter[USER_ID] = CUR_USERID!;
-  //   String curPin = context.read<UserProvider>().curPincode;
-  //   if (curPin != '') parameter[ZIPCODE] = curPin;
-  //   print(parameter);
-  //   print("Hello");
-  //   apiBaseHelper.postAPICall(getSectionApi, parameter).then((getdata) {
-  //     bool error = getdata["error"];
-  //     String? msg = getdata["message"];
-  //     print("Get Section Data---------: $getdata");
-  //     sectionList.clear();
-  //     if (!error) {
-  //       var data = getdata["data"];
-  //       print("Get Section Data2: $data");
-  //       sectionList = (data as List)
-  //           .map((data) => new SectionModel.fromJson(data))
-  //           .toList();
-  //       setState(() {
-  //       });
-  //     } else {
-  //       if (curPin != '') context.read<UserProvider>().setPincode('');
-  //       setSnackbar(msg!, context);
-  //       print("Get Section Error Msg: $msg");
-  //     }
-  //     context.read<HomeProvider>().setSecLoading(false);
-  //   }, onError: (error) {
-  //     setSnackbar(error.toString(), context);
-  //     context.read<HomeProvider>().setSecLoading(false);
-  //   });
-  // }
+  void getSection() {
+    // Map parameter = {PRODUCT_LIMIT: "5", PRODUCT_OFFSET: "6"};
+    Map parameter = {PRODUCT_LIMIT: "5"};
+
+    if (CUR_USERID != null) parameter[USER_ID] = CUR_USERID!;
+    String curPin = context.read<UserProvider>().curPincode;
+    if (curPin != '') parameter[ZIPCODE] = curPin;
+    print(parameter);
+    print("Hello");
+    apiBaseHelper.postAPICall(getSectionApi, parameter).then((getdata) {
+      bool error = getdata["error"];
+      String? msg = getdata["message"];
+      print("Get Section Data---------: $getdata");
+      sectionList.clear();
+      if (!error) {
+        var data = getdata["data"];
+        print("Get Section Data2: $data");
+        sectionList = (data as List)
+            .map((data) => new SectionModel.fromJson(data))
+            .toList();
+        setState(() {});
+      } else {
+        if (curPin != '') context.read<UserProvider>().setPincode('');
+        setSnackbar(msg!, context);
+        print("Get Section Error Msg: $msg");
+      }
+      context.read<HomeProvider>().setSecLoading(false);
+    }, onError: (error) {
+      setSnackbar(error.toString(), context);
+      context.read<HomeProvider>().setSecLoading(false);
+    });
+  }
 
   void getSetting() {
     CUR_USERID = context.read<SettingProvider>().userId;
@@ -1113,7 +1112,7 @@ class _HomePageState extends State<HomePage>
 
         UserProvider user = Provider.of<UserProvider>(context, listen: false);
         SettingProvider setting =
-        Provider.of<SettingProvider>(context, listen: false);
+            Provider.of<SettingProvider>(context, listen: false);
         user.setMobile(setting.mobile);
         user.setName(setting.userName);
         user.setEmail(setting.email);
@@ -1155,8 +1154,8 @@ class _HomePageState extends State<HomePage>
         var parameter = {USER_ID: CUR_USERID, SAVE_LATER: save};
 
         Response response =
-        await post(getCartApi, body: parameter, headers: headers)
-            .timeout(Duration(seconds: timeOut));
+            await post(getCartApi, body: parameter, headers: headers)
+                .timeout(Duration(seconds: timeOut));
 
         var getdata = json.decode(response.body);
         bool error = getdata["error"];
@@ -1219,54 +1218,54 @@ class _HomePageState extends State<HomePage>
   updateDailog() async {
     await dialogAnimate(context,
         StatefulBuilder(builder: (BuildContext context, StateSetter setStater) {
-          return AlertDialog(
-            shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.all(Radius.circular(5.0))),
-            title: Text(getTranslated(context, 'UPDATE_APP')!),
-            content: Text(
-              getTranslated(context, 'UPDATE_AVAIL')!,
-              style: Theme.of(this.context)
-                  .textTheme
-                  .subtitle1!
-                  .copyWith(color: Theme.of(context).colorScheme.fontColor),
-            ),
-            actions: <Widget>[
-              new TextButton(
-                  child: Text(
-                    getTranslated(context, 'NO')!,
-                    style: Theme.of(this.context).textTheme.subtitle2!.copyWith(
-                        color: Theme.of(context).colorScheme.lightBlack,
-                        fontWeight: FontWeight.bold),
-                  ),
-                  onPressed: () {
-                    Navigator.of(context).pop(false);
-                  }),
-              new TextButton(
-                  child: Text(
-                    getTranslated(context, 'YES')!,
-                    style: Theme.of(this.context).textTheme.subtitle2!.copyWith(
-                        color: Theme.of(context).colorScheme.fontColor,
-                        fontWeight: FontWeight.bold),
-                  ),
-                  onPressed: () async {
-                    Navigator.of(context).pop(false);
+      return AlertDialog(
+        shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.all(Radius.circular(5.0))),
+        title: Text(getTranslated(context, 'UPDATE_APP')!),
+        content: Text(
+          getTranslated(context, 'UPDATE_AVAIL')!,
+          style: Theme.of(this.context)
+              .textTheme
+              .subtitle1!
+              .copyWith(color: Theme.of(context).colorScheme.fontColor),
+        ),
+        actions: <Widget>[
+          new TextButton(
+              child: Text(
+                getTranslated(context, 'NO')!,
+                style: Theme.of(this.context).textTheme.subtitle2!.copyWith(
+                    color: Theme.of(context).colorScheme.lightBlack,
+                    fontWeight: FontWeight.bold),
+              ),
+              onPressed: () {
+                Navigator.of(context).pop(false);
+              }),
+          new TextButton(
+              child: Text(
+                getTranslated(context, 'YES')!,
+                style: Theme.of(this.context).textTheme.subtitle2!.copyWith(
+                    color: Theme.of(context).colorScheme.fontColor,
+                    fontWeight: FontWeight.bold),
+              ),
+              onPressed: () async {
+                Navigator.of(context).pop(false);
 
-                    String _url = '';
-                    if (Platform.isAndroid) {
-                      _url = androidLink + packageName;
-                    } else if (Platform.isIOS) {
-                      _url = iosLink;
-                    }
+                String _url = '';
+                if (Platform.isAndroid) {
+                  _url = androidLink + packageName;
+                } else if (Platform.isIOS) {
+                  _url = iosLink;
+                }
 
-                    if (await canLaunch(_url)) {
-                      await launch(_url);
-                    } else {
-                      throw 'Could not launch $_url';
-                    }
-                  })
-            ],
-          );
-        }));
+                if (await canLaunch(_url)) {
+                  await launch(_url);
+                } else {
+                  throw 'Could not launch $_url';
+                }
+              })
+        ],
+      );
+    }));
   }
 
   Widget homeShimmer() {
@@ -1277,12 +1276,12 @@ class _HomePageState extends State<HomePage>
         highlightColor: Theme.of(context).colorScheme.simmerHigh,
         child: SingleChildScrollView(
             child: Column(
-              children: [
-                catLoading(),
-                sliderLoading(),
-                // sectionLoading(),
-              ],
-            )),
+          children: [
+            catLoading(),
+            sliderLoading(),
+            sectionLoading(),
+          ],
+        )),
       ),
     );
   }
@@ -1312,17 +1311,17 @@ class _HomePageState extends State<HomePage>
           width: double.maxFinite,
           fit: BoxFit.contain,
           imageErrorBuilder: (context, error, stackTrace) => Image.asset(
-            "assets/images/sliderph.png",
-            fit: BoxFit.contain,
-            height: height,
-            color: colors.primary,
-          ),
+                "assets/images/sliderph.png",
+                fit: BoxFit.contain,
+                height: height,
+                color: colors.primary,
+              ),
           placeholderErrorBuilder: (context, error, stackTrace) => Image.asset(
-            "assets/images/sliderph.png",
-            fit: BoxFit.contain,
-            height: height,
-            color: colors.primary,
-          ),
+                "assets/images/sliderph.png",
+                fit: BoxFit.contain,
+                height: height,
+                color: colors.primary,
+              ),
           placeholder: AssetImage(imagePath + "sliderph.png")),
       onTap: () async {
         int curSlider = context.read<HomeProvider>().curSlider;
@@ -1386,14 +1385,14 @@ class _HomePageState extends State<HomePage>
             child: Row(
                 children: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
                     .map((_) => Container(
-                  margin: EdgeInsets.symmetric(horizontal: 10),
-                  decoration: BoxDecoration(
-                    color: Theme.of(context).colorScheme.white,
-                    shape: BoxShape.circle,
-                  ),
-                  width: 50.0,
-                  height: 50.0,
-                ))
+                          margin: EdgeInsets.symmetric(horizontal: 10),
+                          decoration: BoxDecoration(
+                            color: Theme.of(context).colorScheme.white,
+                            shape: BoxShape.circle,
+                          ),
+                          width: 50.0,
+                          height: 50.0,
+                        ))
                     .toList()),
           ),
         ),
@@ -1462,7 +1461,7 @@ class _HomePageState extends State<HomePage>
                     ? getTranslated(context, 'SELOC')!
                     : getTranslated(context, 'DELIVERTO')! + data,
                 style:
-                TextStyle(color: Theme.of(context).colorScheme.fontColor),
+                    TextStyle(color: Theme.of(context).colorScheme.fontColor),
               );
             },
             selector: (_, provider) => provider.curPincode,
@@ -1474,7 +1473,6 @@ class _HomePageState extends State<HomePage>
     );
   }
 
-
   void _pincodeCheck() {
     showModalBottomSheet<dynamic>(
         context: context,
@@ -1485,106 +1483,111 @@ class _HomePageState extends State<HomePage>
         builder: (builder) {
           return StatefulBuilder(
               builder: (BuildContext context, StateSetter setState) {
-                return Container(
-                  constraints: BoxConstraints(
-                      maxHeight: MediaQuery.of(context).size.height * 0.9),
-                  child: ListView(shrinkWrap: true, children: [
-                    Padding(
-                        padding: const EdgeInsets.only(
-                            left: 20.0, right: 20, bottom: 40, top: 30),
-                        child: Padding(
-                          padding: EdgeInsets.only(
-                              bottom: MediaQuery.of(context).viewInsets.bottom),
-                          child: Form(
-                              key: _formkey,
-                              child: Column(
-                                mainAxisSize: MainAxisSize.min,
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Align(
-                                    alignment: Alignment.topRight,
-                                    child: InkWell(
-                                      onTap: () {
-                                        Navigator.pop(context);
-                                      },
-                                      child: Icon(Icons.close),
-                                    ),
-                                  ),
-                                  TextFormField(
-                                    keyboardType: TextInputType.text,
-                                    textCapitalization: TextCapitalization.words,
-                                    validator: (val) => validatePincode(val!,
-                                        getTranslated(context, 'PIN_REQUIRED')),
-                                    onSaved: (String? value) {
-                                      context
-                                          .read<UserProvider>()
-                                          .setPincode(value!);
-                                    },
-                                    style: Theme.of(context)
-                                        .textTheme
-                                        .subtitle2!
-                                        .copyWith(
+            return Container(
+              constraints: BoxConstraints(
+                  maxHeight: MediaQuery.of(context).size.height * 0.9),
+              child: ListView(shrinkWrap: true, children: [
+                Padding(
+                    padding: const EdgeInsets.only(
+                        left: 20.0, right: 20, bottom: 40, top: 30),
+                    child: Padding(
+                      padding: EdgeInsets.only(
+                          bottom: MediaQuery.of(context).viewInsets.bottom),
+                      child: Form(
+                          key: _formkey,
+                          child: Column(
+                            mainAxisSize: MainAxisSize.min,
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Align(
+                                alignment: Alignment.topRight,
+                                child: InkWell(
+                                  onTap: () {
+                                    Navigator.pop(context);
+                                  },
+                                  child: Icon(Icons.close),
+                                ),
+                              ),
+                              TextFormField(
+                                keyboardType: TextInputType.text,
+                                textCapitalization: TextCapitalization.words,
+                                validator: (val) => validatePincode(val!,
+                                    getTranslated(context, 'PIN_REQUIRED')),
+                                onSaved: (String? value) {
+                                  context
+                                      .read<UserProvider>()
+                                      .setPincode(value!);
+                                },
+                                style: Theme.of(context)
+                                    .textTheme
+                                    .subtitle2!
+                                    .copyWith(
                                         color: Theme.of(context)
                                             .colorScheme
                                             .fontColor),
-                                    decoration: InputDecoration(
-                                      isDense: true,
-                                      prefixIcon: Icon(Icons.location_on),
-                                      hintText: getTranslated(context, 'PINCODEHINT_LBL'),
-                                    ),
-                                  ),
-                                  Padding(
-                                    padding: const EdgeInsets.only(top: 8.0),
-                                    child: Row(
-                                      children: [
-                                        Container(
-                                          margin:
+                                decoration: InputDecoration(
+                                  isDense: true,
+                                  prefixIcon: Icon(Icons.location_on),
+                                  hintText:
+                                      getTranslated(context, 'PINCODEHINT_LBL'),
+                                ),
+                              ),
+                              Padding(
+                                padding: const EdgeInsets.only(top: 8.0),
+                                child: Row(
+                                  children: [
+                                    Container(
+                                      margin:
                                           EdgeInsetsDirectional.only(start: 20),
-                                          width: deviceWidth! * 0.35,
-                                          child: OutlinedButton(
-                                            onPressed: () {
-                                              context.read<UserProvider>().setPincode('');
-                                              context
-                                                  .read<HomeProvider>()
-                                                  .setSecLoading(true);
-                                              // getSection();
-                                              getCat();
-                                              sellerList.clear();
-                                              getSeller();
-                                              Navigator.pop(context);
-                                            },
-                                            child: Text(
-                                                getTranslated(context, 'All')!),
-                                          ),
-                                        ),
-                                        Spacer(),
-                                        SimBtn(
-                                            size: 0.35,
-                                            title: getTranslated(context, 'APPLY'),
-                                            onBtnSelected: () async {
-                                              if (validateAndSave()) {
-                                                // validatePin(curPin);
-                                                context
-                                                    .read<HomeProvider>()
-                                                    .setSecLoading(true);
-                                                // getSection();
-                                                getCat();
-                                                context.read<HomeProvider>().setSellerLoading(true);
-                                                sellerList.clear();
-                                                getSeller();
-                                                Navigator.pop(context);
-                                              }
-                                            }),
-                                      ],
+                                      width: deviceWidth! * 0.35,
+                                      child: OutlinedButton(
+                                        onPressed: () {
+                                          context
+                                              .read<UserProvider>()
+                                              .setPincode('');
+                                          context
+                                              .read<HomeProvider>()
+                                              .setSecLoading(true);
+                                          getSection();
+                                          getCat();
+                                          sellerList.clear();
+                                          getSeller();
+                                          Navigator.pop(context);
+                                        },
+                                        child: Text(
+                                            getTranslated(context, 'All')!),
+                                      ),
                                     ),
-                                  ),
-                                ],
-                              )),
-                        ))
-                  ]),
-                );
-                //});
-              });
+                                    Spacer(),
+                                    SimBtn(
+                                        size: 0.35,
+                                        title: getTranslated(context, 'APPLY'),
+                                        onBtnSelected: () async {
+                                          if (validateAndSave()) {
+                                            // validatePin(curPin);
+                                            context
+                                                .read<HomeProvider>()
+                                                .setSecLoading(true);
+                                            getSection();
+                                            getCat();
+                                            context
+                                                .read<HomeProvider>()
+                                                .setSellerLoading(true);
+                                            sellerList.clear();
+                                            getSeller();
+                                            Navigator.pop(context);
+                                          }
+                                        }),
+                                  ],
+                                ),
+                              ),
+                            ],
+                          )),
+                    ))
+              ]),
+            );
+            //});
+          });
         });
   }
 
@@ -1634,11 +1637,11 @@ class _HomePageState extends State<HomePage>
   void getCat() {
     print('_____________fsdfsf__');
     String pin = context.read<UserProvider>().curPincode;
-    Map parameter = {};
+    Map parameter = {CAT_FILTER: "false"};
     if (pin != '') {
       parameter = {
         CAT_FILTER: "false",
-        // ZIPCODE: pin,
+        ZIPCODE: pin,
       };
     }
 
@@ -1658,20 +1661,16 @@ class _HomePageState extends State<HomePage>
 
           if (popularList.length > 0) {
             Product pop =
-            new Product.popular("Popular", imagePath + "popular.svg");
+                new Product.popular("Popular", imagePath + "popular.svg");
             catList.insert(0, pop);
             context.read<CategoryProvider>().setSubList(popularList);
           }
         }
-        setState(() {
-
-        });
+        setState(() {});
       } else {
         catList = [];
         setSnackbar(msg!, context);
-        setState(() {
-
-        });
+        setState(() {});
       }
 
       context.read<HomeProvider>().setCatLoading(false);
@@ -1681,70 +1680,70 @@ class _HomePageState extends State<HomePage>
     });
   }
 
-  // sectionLoading() {
-  //   return Column(
-  //       children: [0, 1, 2, 3, 4]
-  //           .map((_) => Column(
-  //         mainAxisSize: MainAxisSize.min,
-  //         children: <Widget>[
-  //           Padding(
-  //             padding: const EdgeInsets.only(top: 8.0),
-  //             child: Stack(
-  //               children: [
-  //                 Positioned.fill(
-  //                   child: Container(
-  //                     margin: EdgeInsets.only(bottom: 40),
-  //                     decoration: BoxDecoration(
-  //                       color: Theme.of(context).colorScheme.white,
-  //                       borderRadius: BorderRadius.only(
-  //                         topLeft: Radius.circular(20),
-  //                         topRight: Radius.circular(20),
-  //                       ),
-  //                     ),
-  //                   ),
-  //                 ),
-  //                 Column(
-  //                   mainAxisSize: MainAxisSize.min,
-  //                   children: <Widget>[
-  //                     Container(
-  //                       margin: EdgeInsets.symmetric(
-  //                           horizontal: 20, vertical: 5),
-  //                       width: double.infinity,
-  //                       height: 18.0,
-  //                       color: Theme.of(context).colorScheme.white,
-  //                     ),
-  //                     GridView.count(
-  //                       padding: EdgeInsets.symmetric(
-  //                           horizontal: 20, vertical: 10),
-  //                       crossAxisCount: 2,
-  //                       shrinkWrap: true,
-  //                       childAspectRatio: 1.0,
-  //                       physics: NeverScrollableScrollPhysics(),
-  //                       mainAxisSpacing: 5,
-  //                       crossAxisSpacing: 5,
-  //                       children: List.generate(
-  //                         4,
-  //                             (index) {
-  //                           return Container(
-  //                             width: double.infinity,
-  //                             height: double.infinity,
-  //                             color:
-  //                             Theme.of(context).colorScheme.white,
-  //                           );
-  //                         },
-  //                       ),
-  //                     ),
-  //                   ],
-  //                 ),
-  //               ],
-  //             ),
-  //           ),
-  //           sliderLoading()
-  //           //offerImages.length > index ? _getOfferImage(index) : Container(),
-  //         ],
-  //       ))
-  //           .toList());
-  // }
+  sectionLoading() {
+    return Column(
+        children: [0, 1, 2, 3, 4]
+            .map((_) => Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: <Widget>[
+                    Padding(
+                      padding: const EdgeInsets.only(top: 8.0),
+                      child: Stack(
+                        children: [
+                          Positioned.fill(
+                            child: Container(
+                              margin: EdgeInsets.only(bottom: 40),
+                              decoration: BoxDecoration(
+                                color: Theme.of(context).colorScheme.white,
+                                borderRadius: BorderRadius.only(
+                                  topLeft: Radius.circular(20),
+                                  topRight: Radius.circular(20),
+                                ),
+                              ),
+                            ),
+                          ),
+                          Column(
+                            mainAxisSize: MainAxisSize.min,
+                            children: <Widget>[
+                              Container(
+                                margin: EdgeInsets.symmetric(
+                                    horizontal: 20, vertical: 5),
+                                width: double.infinity,
+                                height: 18.0,
+                                color: Theme.of(context).colorScheme.white,
+                              ),
+                              GridView.count(
+                                padding: EdgeInsets.symmetric(
+                                    horizontal: 20, vertical: 10),
+                                crossAxisCount: 2,
+                                shrinkWrap: true,
+                                childAspectRatio: 1.0,
+                                physics: NeverScrollableScrollPhysics(),
+                                mainAxisSpacing: 5,
+                                crossAxisSpacing: 5,
+                                children: List.generate(
+                                  4,
+                                  (index) {
+                                    return Container(
+                                      width: double.infinity,
+                                      height: double.infinity,
+                                      color:
+                                          Theme.of(context).colorScheme.white,
+                                    );
+                                  },
+                                ),
+                              ),
+                            ],
+                          ),
+                        ],
+                      ),
+                    ),
+                    sliderLoading()
+                    //offerImages.length > index ? _getOfferImage(index) : Container(),
+                  ],
+                ))
+            .toList());
+  }
 
   void getSeller() {
     String pin = context.read<UserProvider>().curPincode;
@@ -1779,115 +1778,134 @@ class _HomePageState extends State<HomePage>
       builder: (context, data, child) {
         return data
             ? Container(
-          width: double.infinity,
-          child: Shimmer.fromColors(
-            baseColor: Theme.of(context).colorScheme.simmerBase,
-            highlightColor: Theme.of(context).colorScheme.simmerHigh,
-            child: catLoading(),
-          ),
-        )
+                width: double.infinity,
+                child: Shimmer.fromColors(
+                  baseColor: Theme.of(context).colorScheme.simmerBase,
+                  highlightColor: Theme.of(context).colorScheme.simmerHigh,
+                  child: catLoading(),
+                ),
+              )
             : Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            sellerList.isNotEmpty
-                ? Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 20.0),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
-                    getTranslated(context, 'SHOP_BY_SELLER')!,
-                    style: TextStyle(
-                      color: Theme.of(context).colorScheme.fontColor,
-                      fontWeight: FontWeight.bold,
+                  sellerList.isNotEmpty
+                      ? Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 20.0),
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              Text(
+                                getTranslated(context, 'SHOP_BY_SELLER')!,
+                                style: TextStyle(
+                                  color:
+                                      Theme.of(context).colorScheme.fontColor,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
+                              GestureDetector(
+                                child:
+                                    Text(getTranslated(context, 'VIEW_ALL')!),
+                                onTap: () {
+                                  Navigator.push(
+                                    context,
+                                    MaterialPageRoute(
+                                        builder: (context) => SellerList()),
+                                  );
+                                },
+                              )
+                            ],
+                          ),
+                        )
+                      : Container(),
+                  Container(
+                    // height: 100,
+                    padding: const EdgeInsets.only(top: 10, left: 10),
+                    child: ListView.builder(
+                      itemCount: sellerList.length,
+                      scrollDirection: Axis.vertical, // Change to vertical
+                      shrinkWrap: true,
+                      physics: AlwaysScrollableScrollPhysics(),
+                      itemBuilder: (context, index) {
+                        return Card(
+                          child: Padding(
+                            padding:
+                                const EdgeInsetsDirectional.only(bottom: 0),
+                            child: GestureDetector(
+                              onTap: () {
+                                print(sellerList[index].open_close_status);
+                                if (sellerList[index].open_close_status ==
+                                    '1') {
+                                  Navigator.push(
+                                    context,
+                                    MaterialPageRoute(
+                                      builder: (context) => SellerProfile(
+                                        sellerStoreName:
+                                            sellerList[index].store_name ?? "",
+                                        sellerRating:
+                                            sellerList[index].seller_rating ??
+                                                "",
+                                        sellerImage:
+                                            sellerList[index].seller_profile ??
+                                                "",
+                                        sellerName:
+                                            sellerList[index].seller_name ?? "",
+                                        sellerID: sellerList[index].seller_id,
+                                        storeDesc:
+                                            sellerList[index].store_description,
+                                      ),
+                                    ),
+                                  );
+                                } else {
+                                  showToast("Currently Store is Off");
+                                }
+                              },
+                              child: Row(
+                                mainAxisAlignment: MainAxisAlignment.start,
+                                mainAxisSize: MainAxisSize.min,
+                                crossAxisAlignment: CrossAxisAlignment.center,
+                                children: <Widget>[
+                                  Padding(
+                                    padding: const EdgeInsets.all(5.0),
+                                    child: CircleAvatar(
+                                      radius: 30,
+                                      backgroundImage: NetworkImage(
+                                          "${sellerList[index].seller_profile!}"),
+                                    ),
+                                  ),
+                                  SizedBox(
+                                    width: 10,
+                                  ),
+                                  Container(
+                                    child: Text(
+                                      sellerList[index].seller_name!,
+                                      style: Theme.of(context)
+                                          .textTheme
+                                          .caption!
+                                          .copyWith(
+                                            color: Theme.of(context)
+                                                .colorScheme
+                                                .fontColor,
+                                            fontWeight: FontWeight.w600,
+                                            fontSize: 16,
+                                          ),
+                                      overflow: TextOverflow.ellipsis,
+                                      textAlign: TextAlign.center,
+                                    ),
+                                    // width: 50,
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
+                        );
+                      },
                     ),
                   ),
-                  GestureDetector(
-                    child: Text(getTranslated(context, 'VIEW_ALL')!),
-                    onTap: () {
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(builder: (context) => SellerList()),
-                      );
-                    },
-                  )
                 ],
-              ),
-            )
-                : Container(),
-            Container(
-             // height: 100,
-              padding: const EdgeInsets.only(top: 10, left: 10),
-              child: ListView.builder(
-                itemCount: sellerList.length,
-                scrollDirection: Axis.vertical, // Change to vertical
-                shrinkWrap: true,
-                physics: AlwaysScrollableScrollPhysics(),
-                itemBuilder: (context, index) {
-                  return Card(
-                    child: Padding(
-                      padding: const EdgeInsetsDirectional.only(bottom: 0),
-                      child: GestureDetector(
-                        onTap: () {
-                          print(sellerList[index].open_close_status);
-                          if (sellerList[index].open_close_status == '1') {
-                            Navigator.push(
-                              context,
-                              MaterialPageRoute(
-                                builder: (context) => SellerProfile(
-                                  sellerStoreName: sellerList[index].store_name ?? "",
-                                  sellerRating: sellerList[index].seller_rating ?? "",
-                                  sellerImage: sellerList[index].seller_profile ?? "",
-                                  sellerName: sellerList[index].seller_name ?? "",
-                                  sellerID: sellerList[index].seller_id,
-                                  storeDesc: sellerList[index].store_description,
-                                ),
-                              ),
-                            );
-                          } else {
-                            showToast("Currently Store is Off");
-                          }
-                        },
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.start,
-                          mainAxisSize: MainAxisSize.min,
-                          crossAxisAlignment: CrossAxisAlignment.center,
-                          children: <Widget>[
-                            Padding(
-                              padding: const EdgeInsets.all(5.0),
-                              child: CircleAvatar(
-                                radius: 30,
-                                backgroundImage: NetworkImage("${sellerList[index].seller_profile!}"),
-                              ),
-                            ),
-                            SizedBox(width: 10,),
-                            Container(
-                              child: Text(
-                                sellerList[index].seller_name!,
-                                style: Theme.of(context).textTheme.caption!.copyWith(
-                                  color: Theme.of(context).colorScheme.fontColor,
-                                  fontWeight: FontWeight.w600,
-                                  fontSize: 16,
-                                ),
-                                overflow: TextOverflow.ellipsis,
-                                textAlign: TextAlign.center,
-                              ),
-                             // width: 50,
-                            ),
-                          ],
-                        ),
-                      ),
-                    ),
-                  );
-                },
-              ),
-            ),
-          ],
-        );
+              );
       },
       selector: (_, homeProvider) => homeProvider.sellerLoading,
     );
   }
-
 }

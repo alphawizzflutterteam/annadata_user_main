@@ -9,6 +9,7 @@
   "FAQS" : "ファクス",
   "ABOUT_LBL" : "弊社について",
   "LOGOUT" : "ログアウト",
+  "WITHDRAW": "出金",
   "ALL_CAT" : "すべてのカテゴリー",
   "ADD_CART" : "カートに追加",
   "CART" : "カート",
@@ -340,5 +341,19 @@
   "MIN_CART_AMT" : "金額が最小注文金額よりも低くなっています",
   "SEarchHint" : "必要な製品の検索",
   "WRONGOTP" : "OTP が間違っています。 OTP を確認してください",
-  "CART_OUT_OF_STOCK_MSG" : "製品の一部が在庫切れです。 これらの製品を後で保存するか、カートから削除してください。"
+  "CART_OUT_OF_STOCK_MSG" : "製品の一部が在庫切れです。 これらの製品を後で保存するか、カートから削除してください。",
+  "AVAILABLE_BALANCE": "利用可能残高",
+  "SELECT_WITHDRAW": "出金方法を選択",
+  "UPI_SECTION": "UPI",
+  "BANK_SECTION": "銀行",
+  "ACCOUNT_HOLDER_NAME": "口座名義人名",
+  "ACCOUNT_NUMBER": "口座番号",
+  "IFSC_CODE": "IFSCコード",
+  "BANK_NAME": "銀行名",
+  "REMARK": "備考（任意）",
+  "ACCOUNT_TYPE": "口座の種類",
+  "SELECT_ACCOUNT_TYPE": "口座の種類を選択",
+  "ADD_ADDITIONAL": "追加情報...",
+  "SELECT_METHOD": "方法を選択",
+  "ENTER_AMOUNT": "金額を入力"
 }

@@ -4248,8 +4248,7 @@ class StateCart extends State<Cart> with TickerProviderStateMixin {
   bool saveLater = false, addCart = false;
   bool isOnOff = false;
   String? totalamount;
-  String? delivery_charge
-;
+  String? delivery_charge;
   //List<PaymentItem> _gpaytItems = [];
   //Pay _gpayClient;
 
@@ -6737,9 +6736,14 @@ class StateCart extends State<Cart> with TickerProviderStateMixin {
                                                               "${totalamount.toString()}" !=
                                                           " "
                                                       ? isPromoValid == true
-                                                           ? (/*oriPrice - promoAmt+dCharge*/double.parse(totalamount ?? '0.0') - promoAmt).toString()
-                                                         //  ? (oriPrice - promoAmt).toString()
-                                                          : (CUR_CURRENCY! + "${totalamount.toString()}")
+                                                          ? (/*oriPrice - promoAmt+dCharge*/ double.parse(
+                                                                      totalamount ??
+                                                                          '0.0') -
+                                                                  promoAmt)
+                                                              .toString()
+                                                          //  ? (oriPrice - promoAmt).toString()
+                                                          : (CUR_CURRENCY! +
+                                                              "${totalamount.toString()}")
                                                       : "",
                                                   // CUR_CURRENCY! +
                                                   //     " ${oriPrice.toStringAsFixed(2)}",
@@ -7055,7 +7059,7 @@ class StateCart extends State<Cart> with TickerProviderStateMixin {
 
       checkoutState!(() {});
       var options = {
-        // KEY: razorpayId,
+        KEY: razorpayId,
         AMOUNT: amt,
         NAME: settingsProvider.userName,
         'prefill': {CONTACT: contact},
@@ -7075,7 +7079,6 @@ class StateCart extends State<Cart> with TickerProviderStateMixin {
   }
 
   void paytmPayment() async {
-
     String? paymentResponse;
     context.read<CartProvider>().setProgress(true);
 
@@ -7889,7 +7892,9 @@ class StateCart extends State<Cart> with TickerProviderStateMixin {
                                                 .lightBlack2),
                                   ),
                                   Text(
-                                    CUR_CURRENCY! + " " + oriPrice.toStringAsFixed(2),
+                                    CUR_CURRENCY! +
+                                        " " +
+                                        oriPrice.toStringAsFixed(2),
                                     style: Theme.of(context)
                                         .textTheme
                                         .subtitle2!
@@ -7916,7 +7921,9 @@ class StateCart extends State<Cart> with TickerProviderStateMixin {
                                                 .lightBlack2),
                                   ),
                                   Text(
-                                    CUR_CURRENCY! + " " + dCharge.toStringAsFixed(2),
+                                    CUR_CURRENCY! +
+                                        " " +
+                                        dCharge.toStringAsFixed(2),
                                     style: Theme.of(context)
                                         .textTheme
                                         .subtitle2!
@@ -7945,11 +7952,13 @@ class StateCart extends State<Cart> with TickerProviderStateMixin {
                                                       .lightBlack2),
                                         ),
                                         Text(
-                                          CUR_CURRENCY! + " " + promoAmt.toStringAsFixed(2),
+                                          CUR_CURRENCY! +
+                                              " " +
+                                              promoAmt.toStringAsFixed(2),
                                           // CUR_CURRENCY! +
                                           //     " " +
                                           //     "$CUR_CURRENCY ${double.parse(totalamount ?? '0.0') - promoAmt}",
-                                              // promoAmt.toStringAsFixed(2),
+                                          // promoAmt.toStringAsFixed(2),
                                           style: Theme.of(context)
                                               .textTheme
                                               .subtitle2!
@@ -7981,7 +7990,7 @@ class StateCart extends State<Cart> with TickerProviderStateMixin {
                                           CUR_CURRENCY! +
                                               " " +
                                               "$CUR_CURRENCY ${double.parse(totalamount ?? '0.0') - promoAmt}",
-                                              // usedBal.toStringAsFixed(2),
+                                          // usedBal.toStringAsFixed(2),
                                           style: Theme.of(context)
                                               .textTheme
                                               .subtitle2!

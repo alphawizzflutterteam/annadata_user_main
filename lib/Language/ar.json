@@ -27,6 +27,7 @@
   "NOTIFICATION" : "الاعلامات ",
   "TRACK_ORDER" : "ترتيب المسار ",
   "TAXPER" : "الضريبة ",
+  "WITHDRAW": "سحب",
   "SETTING" : "المحددات ",
   "CHOOSE_LOCATION" : "اختيار المكان ",
   "BUYNOW" : "إشتري الآن ",
@@ -340,5 +341,21 @@
   "MIN_CART_AMT" : "المبلغ الخاص بك أقل من الحد الأدنى لقيمة الطلب ",
   "SEarchHint" : "البحث عن المنتج المطلوب ",
   "WRONGOTP" : "خطأ OTP.  برجاء التحقق من OTP الخاص بك ",
-  "CART_OUT_OF_STOCK_MSG" : "بعض المنتجات خارج المخزون.  قم باضافة هذا المنتج في الحفظ في وقت لاحق أو قم بازالته من عربة التسوق .. !"
+  "CART_OUT_OF_STOCK_MSG" : "بعض المنتجات خارج المخزون.  قم باضافة هذا المنتج في الحفظ في وقت لاحق أو قم بازالته من عربة التسوق .. !",
+  "AVAILABLE_BALANCE": "الرصيد المتاح",
+  "SELECT_WITHDRAW": "اختر طريقة السحب",
+  "UPI_SECTION": "UPI",
+  "BANK_SECTION": "البنك",
+  "ACCOUNT_HOLDER_NAME": "اسم صاحب الحساب",
+  "ACCOUNT_NUMBER": "رقم الحساب",
+  "IFSC_CODE": "رمز IFSC",
+  "BANK_NAME": "اسم البنك",
+  "REMARK": "ملاحظة (اختياري)",
+  "ACCOUNT_TYPE": "نوع الحساب",
+  "SELECT_ACCOUNT_TYPE": "اختر نوع الحساب",
+  "ADD_ADDITIONAL": "أي معلومات إضافية...",
+  "SELECT_METHOD": "اختر الطريقة",
+  "ENTER_AMOUNT": "أدخل المبلغ"
+
+
 }

@@ -54,7 +54,11 @@ class StateProfile extends State<MyProfile> with TickerProviderStateMixin {
   var isDarkTheme;
   bool isDark = false;
   late ThemeNotifier themeNotifier;
-  List<String> langCode = ["en", "hi", "zh", "es", "ar", "ru", "ja", "de"];
+  // List<String> langCode = ["en", "hi", "zh", "es", "ar", "ru", "ja", "de"];
+  List<String> langCode = [
+    "en",
+    "hi",
+  ];
   List<String?> themeList = [];
   List<String?> languageList = [];
   final GlobalKey<FormState> _formkey = GlobalKey<FormState>();
@@ -133,7 +137,7 @@ class StateProfile extends State<MyProfile> with TickerProviderStateMixin {
 
   _getSaved() async {
     SettingProvider settingsProvider =
-    Provider.of<SettingProvider>(this.context, listen: false);
+        Provider.of<SettingProvider>(this.context, listen: false);
 
     //String get = await settingsProvider.getPrefrence(APP_THEME) ?? '';
 
@@ -143,8 +147,8 @@ class StateProfile extends State<MyProfile> with TickerProviderStateMixin {
     curTheme = themeList.indexOf(get == '' || get == DEFAULT_SYSTEM
         ? getTranslated(context, 'SYSTEM_DEFAULT')
         : get == LIGHT
-        ? getTranslated(context, 'LIGHT_THEME')
-        : getTranslated(context, 'DARK_THEME'));
+            ? getTranslated(context, 'LIGHT_THEME')
+            : getTranslated(context, 'DARK_THEME'));
 
     String getlng = await settingsProvider.getPrefrence(LAGUAGE_CODE) ?? '';
 
@@ -198,9 +202,9 @@ class StateProfile extends State<MyProfile> with TickerProviderStateMixin {
                                 .textTheme
                                 .subtitle1!
                                 .copyWith(
-                              color:
-                              Theme.of(context).colorScheme.fontColor,
-                            ),
+                                  color:
+                                      Theme.of(context).colorScheme.fontColor,
+                                ),
                           );
                         }),
                     Selector<UserProvider, String>(
@@ -208,19 +212,19 @@ class StateProfile extends State<MyProfile> with TickerProviderStateMixin {
                         builder: (context, userMobile, child) {
                           return userMobile != ""
                               ? Text(
-                            userMobile,
-                            style: Theme.of(context)
-                                .textTheme
-                                .subtitle2!
-                                .copyWith(
-                                color: Theme.of(context)
-                                    .colorScheme
-                                    .fontColor,
-                                fontWeight: FontWeight.normal),
-                          )
+                                  userMobile,
+                                  style: Theme.of(context)
+                                      .textTheme
+                                      .subtitle2!
+                                      .copyWith(
+                                          color: Theme.of(context)
+                                              .colorScheme
+                                              .fontColor,
+                                          fontWeight: FontWeight.normal),
+                                )
                               : Container(
-                            height: 0,
-                          );
+                                  height: 0,
+                                );
                         }),
                     Selector<UserProvider, String>(
                         selector: (_, provider) => provider.email,
@@ -229,19 +233,19 @@ class StateProfile extends State<MyProfile> with TickerProviderStateMixin {
                               TextEditingController(text: userEmail);
                           return userEmail != ""
                               ? Text(
-                            userEmail,
-                            style: Theme.of(context)
-                                .textTheme
-                                .subtitle2!
-                                .copyWith(
-                                color: Theme.of(context)
-                                    .colorScheme
-                                    .fontColor,
-                                fontWeight: FontWeight.normal),
-                          )
+                                  userEmail,
+                                  style: Theme.of(context)
+                                      .textTheme
+                                      .subtitle2!
+                                      .copyWith(
+                                          color: Theme.of(context)
+                                              .colorScheme
+                                              .fontColor,
+                                          fontWeight: FontWeight.normal),
+                                )
                               : Container(
-                            height: 0,
-                          );
+                                  height: 0,
+                                );
                         }),
 
                     /* Consumer<UserProvider>(builder: (context, userProvider, _) {
@@ -261,26 +265,26 @@ class StateProfile extends State<MyProfile> with TickerProviderStateMixin {
                     Consumer<UserProvider>(builder: (context, userProvider, _) {
                       return userProvider.curUserName == ""
                           ? Padding(
-                          padding: const EdgeInsetsDirectional.only(top: 7),
-                          child: InkWell(
-                            child: Text(
-                                getTranslated(
-                                    context, 'LOGIN_REGISTER_LBL')!,
-                                style: Theme.of(context)
-                                    .textTheme
-                                    .caption!
-                                    .copyWith(
-                                  color: colors.primary,
-                                  decoration: TextDecoration.underline,
-                                )),
-                            onTap: () {
-                              Navigator.push(
-                                  context,
-                                  MaterialPageRoute(
-                                    builder: (context) => Login(),
-                                  ));
-                            },
-                          ))
+                              padding: const EdgeInsetsDirectional.only(top: 7),
+                              child: InkWell(
+                                child: Text(
+                                    getTranslated(
+                                        context, 'LOGIN_REGISTER_LBL')!,
+                                    style: Theme.of(context)
+                                        .textTheme
+                                        .caption!
+                                        .copyWith(
+                                          color: colors.primary,
+                                          decoration: TextDecoration.underline,
+                                        )),
+                                onTap: () {
+                                  Navigator.push(
+                                      context,
+                                      MaterialPageRoute(
+                                        builder: (context) => Login(),
+                                      ));
+                                },
+                              ))
                           : Container();
                     }),
                   ],
@@ -288,16 +292,16 @@ class StateProfile extends State<MyProfile> with TickerProviderStateMixin {
               ),
               CUR_USERID != null
                   ? IconButton(
-                  onPressed: () async {
-                    var data = await Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                            builder: (context) => EditProfile()));
-                    if (data == true) {
-                      setState(() {});
-                    }
-                  },
-                  icon: Icon(Icons.edit))
+                      onPressed: () async {
+                        var data = await Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                                builder: (context) => EditProfile()));
+                        if (data == true) {
+                          setState(() {});
+                        }
+                      },
+                      icon: Icon(Icons.edit))
                   : Container()
             ],
           ),
@@ -309,78 +313,78 @@ class StateProfile extends State<MyProfile> with TickerProviderStateMixin {
         .asMap()
         .map(
           (index, element) => MapEntry(
-          index,
-          InkWell(
-            onTap: () {
-              if (mounted)
-                setState(() {
-                  selectLan = index;
-                  _changeLan(langCode[index], ctx);
-                });
-              setModalState(() {});
-            },
-            child: Padding(
-              padding: EdgeInsets.fromLTRB(20.0, 10.0, 20.0, 10),
-              child: Column(
-                children: [
-                  Row(
+              index,
+              InkWell(
+                onTap: () {
+                  if (mounted)
+                    setState(() {
+                      selectLan = index;
+                      _changeLan(langCode[index], ctx);
+                    });
+                  setModalState(() {});
+                },
+                child: Padding(
+                  padding: EdgeInsets.fromLTRB(20.0, 10.0, 20.0, 10),
+                  child: Column(
                     children: [
-                      Container(
-                        height: 25.0,
-                        decoration: BoxDecoration(
-                            shape: BoxShape.circle,
-                            color: selectLan == index
-                                ? colors.grad2Color
-                                : Theme.of(context).colorScheme.white,
-                            border: Border.all(color: colors.grad2Color)),
-                        child: Padding(
-                          padding: const EdgeInsets.all(2.0),
-                          child: selectLan == index
-                              ? Icon(
-                            Icons.check,
-                            size: 17.0,
-                            color: Theme.of(context)
-                                .colorScheme
-                                .fontColor,
-                          )
-                              : Icon(
-                            Icons.check_box_outline_blank,
-                            size: 15.0,
-                            color:
-                            Theme.of(context).colorScheme.white,
+                      Row(
+                        children: [
+                          Container(
+                            height: 25.0,
+                            decoration: BoxDecoration(
+                                shape: BoxShape.circle,
+                                color: selectLan == index
+                                    ? colors.grad2Color
+                                    : Theme.of(context).colorScheme.white,
+                                border: Border.all(color: colors.grad2Color)),
+                            child: Padding(
+                              padding: const EdgeInsets.all(2.0),
+                              child: selectLan == index
+                                  ? Icon(
+                                      Icons.check,
+                                      size: 17.0,
+                                      color: Theme.of(context)
+                                          .colorScheme
+                                          .fontColor,
+                                    )
+                                  : Icon(
+                                      Icons.check_box_outline_blank,
+                                      size: 15.0,
+                                      color:
+                                          Theme.of(context).colorScheme.white,
+                                    ),
+                            ),
                           ),
-                        ),
+                          Padding(
+                              padding: EdgeInsetsDirectional.only(
+                                start: 15.0,
+                              ),
+                              child: Text(
+                                languageList[index]!,
+                                style: Theme.of(this.context)
+                                    .textTheme
+                                    .subtitle1!
+                                    .copyWith(
+                                        color: Theme.of(context)
+                                            .colorScheme
+                                            .lightBlack),
+                              ))
+                        ],
                       ),
-                      Padding(
-                          padding: EdgeInsetsDirectional.only(
-                            start: 15.0,
-                          ),
-                          child: Text(
-                            languageList[index]!,
-                            style: Theme.of(this.context)
-                                .textTheme
-                                .subtitle1!
-                                .copyWith(
-                                color: Theme.of(context)
-                                    .colorScheme
-                                    .lightBlack),
-                          ))
+                      // index == languageList.length - 1
+                      //     ? Container(
+                      //         margin: EdgeInsetsDirectional.only(
+                      //           bottom: 10,
+                      //         ),
+                      //       )
+                      //     : Divider(
+                      //         color: Theme.of(context).colorScheme.lightBlack,
+                      //       ),
                     ],
                   ),
-                  // index == languageList.length - 1
-                  //     ? Container(
-                  //         margin: EdgeInsetsDirectional.only(
-                  //           bottom: 10,
-                  //         ),
-                  //       )
-                  //     : Divider(
-                  //         color: Theme.of(context).colorScheme.lightBlack,
-                  //       ),
-                ],
-              ),
-            ),
-          )),
-    )
+                ),
+              )),
+        )
         .values
         .toList();
   }
@@ -413,7 +417,7 @@ class StateProfile extends State<MyProfile> with TickerProviderStateMixin {
     Navigator.of(context).pop();
     if (!error) {
       var settingProvider =
-      Provider.of<SettingProvider>(context, listen: false);
+          Provider.of<SettingProvider>(context, listen: false);
       var userProvider = Provider.of<UserProvider>(context, listen: false);
 
       if ((username != "") && (userEmail != "")) {
@@ -471,22 +475,22 @@ class StateProfile extends State<MyProfile> with TickerProviderStateMixin {
         CUR_USERID == "" || CUR_USERID == null
             ? Container()
             : _getDrawerItem(getTranslated(context, 'MY_ORDERS_LBL')!,
-            'assets/images/pro_myorder.svg'),
+                'assets/images/pro_myorder.svg'),
         // CUR_USERID == "" || CUR_USERID == null ? Container() : _getDivider(),
         CUR_USERID == "" || CUR_USERID == null
             ? Container()
             : _getDrawerItem(getTranslated(context, 'MANAGE_ADD_LBL')!,
-            'assets/images/pro_address.svg'),
+                'assets/images/pro_address.svg'),
         //CUR_USERID == "" || CUR_USERID == null ? Container() : _getDivider(),
         CUR_USERID == "" || CUR_USERID == null
             ? Container()
             : _getDrawerItem(getTranslated(context, 'MYWALLET')!,
-            'assets/images/pro_wh.svg'),
+                'assets/images/pro_wh.svg'),
         // CUR_USERID == "" || CUR_USERID == null ? Container() : _getDivider(),
         CUR_USERID == "" || CUR_USERID == null
             ? Container()
             : _getDrawerItem(getTranslated(context, 'MYTRANSACTION')!,
-            'assets/images/pro_th.svg'),
+                'assets/images/pro_th.svg'),
         // CUR_USERID == "" || CUR_USERID == null ? Container() : _getDivider(),
         _getDrawerItem(getTranslated(context, 'CHANGE_THEME_LBL')!,
             'assets/images/pro_theme.svg'),
@@ -497,12 +501,12 @@ class StateProfile extends State<MyProfile> with TickerProviderStateMixin {
         CUR_USERID == "" || CUR_USERID == null
             ? Container()
             : _getDrawerItem(getTranslated(context, 'CHANGE_PASS_LBL')!,
-            'assets/images/pro_pass.svg'),
+                'assets/images/pro_pass.svg'),
         // _getDivider(),
         CUR_USERID == "" || CUR_USERID == null || !refer
             ? Container()
             : _getDrawerItem(getTranslated(context, 'REFEREARN')!,
-            'assets/images/pro_referral.svg'),
+                'assets/images/pro_referral.svg'),
         // CUR_USERID == "" || CUR_USERID == null ? Container() : _getDivider(),
         _getDrawerItem(getTranslated(context, 'CUSTOMER_SUPPORT')!,
             'assets/images/pro_customersupport.svg'),
@@ -521,8 +525,8 @@ class StateProfile extends State<MyProfile> with TickerProviderStateMixin {
         // _getDivider(),
         _getDrawerItem(
             getTranslated(context, 'TERM')!, 'assets/images/pro_tc.svg'),
-        _getDrawerItem(
-            getTranslated(context, 'SHIPPING_POLICY')!, 'assets/images/pro_tc.svg'),
+        _getDrawerItem(getTranslated(context, 'SHIPPING_POLICY')!,
+            'assets/images/pro_tc.svg'),
         // _getDivider(),
         _getDrawerItem(
             getTranslated(context, 'RATE_US')!, 'assets/images/pro_rateus.svg'),
@@ -533,12 +537,12 @@ class StateProfile extends State<MyProfile> with TickerProviderStateMixin {
         CUR_USERID == "" || CUR_USERID == null
             ? Container()
             : _getDrawerItem(getTranslated(context, 'LOGOUT')!,
-            'assets/images/pro_logout.svg'),
+                'assets/images/pro_logout.svg'),
         CUR_USERID == "" || CUR_USERID == null
             ? Container()
             : _getDrawerItem(
-            getTranslated(context, 'Delete Account') ?? 'Delete Account',
-            'assets/images/pro_logout.svg'),
+                getTranslated(context, 'DELETE_ACCOUNT') ?? 'Delete Account',
+                'assets/images/pro_logout.svg'),
       ],
     );
   }
@@ -595,29 +599,29 @@ class StateProfile extends State<MyProfile> with TickerProviderStateMixin {
           } else if (title == getTranslated(context, 'SETTING')) {
             CUR_USERID == null
                 ? Navigator.push(
-                context,
-                MaterialPageRoute(
-                  builder: (context) => Login(),
-                ))
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => Login(),
+                    ))
                 : Navigator.push(
-                context,
-                MaterialPageRoute(
-                  builder: (context) => Setting(),
-                ));
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => Setting(),
+                    ));
           } else if (title == getTranslated(context, 'MANAGE_ADD_LBL')) {
             CUR_USERID == null
                 ? Navigator.push(
-                context,
-                MaterialPageRoute(
-                  builder: (context) => Login(),
-                ))
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => Login(),
+                    ))
                 : Navigator.push(
-                context,
-                MaterialPageRoute(
-                  builder: (context) => ManageAddress(
-                    home: true,
-                  ),
-                ));
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => ManageAddress(
+                        home: true,
+                      ),
+                    ));
           } else if (title == getTranslated(context, 'REFEREARN')) {
             Navigator.push(
                 context,
@@ -635,12 +639,12 @@ class StateProfile extends State<MyProfile> with TickerProviderStateMixin {
           } else if (title == getTranslated(context, 'CUSTOMER_SUPPORT')) {
             CUR_USERID == null
                 ? Navigator.push(
-                context,
-                MaterialPageRoute(
-                  builder: (context) => Login(),
-                ))
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => Login(),
+                    ))
                 : Navigator.push(context,
-                MaterialPageRoute(builder: (context) => CustomerSupport()));
+                    MaterialPageRoute(builder: (context) => CustomerSupport()));
           } else if (title == getTranslated(context, 'TERM')) {
             Navigator.push(
                 context,
@@ -671,7 +675,7 @@ class StateProfile extends State<MyProfile> with TickerProviderStateMixin {
             // _openStoreListing();
           } else if (title == getTranslated(context, 'SHARE_APP')) {
             var str =
-                "Annadata\n\n${getTranslated(context, 'APPFIND')}\n\nWebsite:\nhttps://annadatasukhibhav.com/\n\nAndroid:\n\n$androidLink\n\n$iosLink ${getTranslated(context, 'IOSLBL')}";
+                "Krishi Seva\n\n${getTranslated(context, 'APPFIND')}\n\nWebsite:\nhttps://annadatasukhibhav.com/\n\nAndroid:\n\n$androidLink\n\n$iosLink ${getTranslated(context, 'IOSLBL')}";
 
             Share.share(str);
           } else if (title == getTranslated(context, 'ABOUT_LBL')) {
@@ -699,7 +703,7 @@ class StateProfile extends State<MyProfile> with TickerProviderStateMixin {
           } else if (title == getTranslated(context, 'CHANGE_LANGUAGE_LBL')) {
             openChangeLanguageBottomSheet();
           } else if (title ==
-              (getTranslated(context, 'Delete Account') ?? 'Delete Account')) {
+              (getTranslated(context, 'DELETE_ACCOUNT') ?? 'Delete Account')) {
             deleteAccountDailog();
           }
         },
@@ -712,73 +716,73 @@ class StateProfile extends State<MyProfile> with TickerProviderStateMixin {
         .asMap()
         .map(
           (index, element) => MapEntry(
-          index,
-          InkWell(
-            onTap: () {
-              _updateState(index, ctx);
-            },
-            child: Padding(
-              padding: EdgeInsets.fromLTRB(20.0, 5.0, 20.0, 10),
-              child: Column(
-                children: [
-                  Row(
+              index,
+              InkWell(
+                onTap: () {
+                  _updateState(index, ctx);
+                },
+                child: Padding(
+                  padding: EdgeInsets.fromLTRB(20.0, 5.0, 20.0, 10),
+                  child: Column(
                     children: [
-                      Container(
-                        height: 25.0,
-                        decoration: BoxDecoration(
-                          shape: BoxShape.circle,
-                          color: curTheme == index
-                              ? colors.grad2Color
-                              : Theme.of(context).colorScheme.white,
-                          border: Border.all(color: colors.grad2Color),
-                        ),
-                        child: Padding(
-                            padding: const EdgeInsets.all(2.0),
-                            child: curTheme == index
-                                ? Icon(
-                              Icons.check,
-                              size: 17.0,
-                              color: Theme.of(context)
-                                  .colorScheme
-                                  .fontColor,
-                            )
-                                : Icon(
-                              Icons.check_box_outline_blank,
-                              size: 15.0,
-                              color:
-                              Theme.of(context).colorScheme.white,
-                            )),
-                      ),
-                      Padding(
-                          padding: EdgeInsetsDirectional.only(
-                            start: 15.0,
+                      Row(
+                        children: [
+                          Container(
+                            height: 25.0,
+                            decoration: BoxDecoration(
+                              shape: BoxShape.circle,
+                              color: curTheme == index
+                                  ? colors.grad2Color
+                                  : Theme.of(context).colorScheme.white,
+                              border: Border.all(color: colors.grad2Color),
+                            ),
+                            child: Padding(
+                                padding: const EdgeInsets.all(2.0),
+                                child: curTheme == index
+                                    ? Icon(
+                                        Icons.check,
+                                        size: 17.0,
+                                        color: Theme.of(context)
+                                            .colorScheme
+                                            .fontColor,
+                                      )
+                                    : Icon(
+                                        Icons.check_box_outline_blank,
+                                        size: 15.0,
+                                        color:
+                                            Theme.of(context).colorScheme.white,
+                                      )),
                           ),
-                          child: Text(
-                            themeList[index]!,
-                            style: Theme.of(ctx)
-                                .textTheme
-                                .subtitle1!
-                                .copyWith(
-                                color: Theme.of(context)
-                                    .colorScheme
-                                    .lightBlack),
-                          ))
+                          Padding(
+                              padding: EdgeInsetsDirectional.only(
+                                start: 15.0,
+                              ),
+                              child: Text(
+                                themeList[index]!,
+                                style: Theme.of(ctx)
+                                    .textTheme
+                                    .subtitle1!
+                                    .copyWith(
+                                        color: Theme.of(context)
+                                            .colorScheme
+                                            .lightBlack),
+                              ))
+                        ],
+                      ),
+                      // index == themeList.length - 1
+                      //     ? Container(
+                      //         margin: EdgeInsetsDirectional.only(
+                      //           bottom: 10,
+                      //         ),
+                      //       )
+                      //     : Divider(
+                      //         color: Theme.of(context).colorScheme.lightBlack,
+                      //       )
                     ],
                   ),
-                  // index == themeList.length - 1
-                  //     ? Container(
-                  //         margin: EdgeInsetsDirectional.only(
-                  //           bottom: 10,
-                  //         ),
-                  //       )
-                  //     : Divider(
-                  //         color: Theme.of(context).colorScheme.lightBlack,
-                  //       )
-                ],
-              ),
-            ),
-          )),
-    )
+                ),
+              )),
+        )
         .values
         .toList();
   }
@@ -790,9 +794,9 @@ class StateProfile extends State<MyProfile> with TickerProviderStateMixin {
   }
 
   void onThemeChanged(
-      String value,
-      BuildContext ctx,
-      ) async {
+    String value,
+    BuildContext ctx,
+  ) async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
     if (value == getTranslated(ctx, 'SYSTEM_DEFAULT')) {
       themeNotifier.setThemeMode(ThemeMode.system);
@@ -882,96 +886,96 @@ class StateProfile extends State<MyProfile> with TickerProviderStateMixin {
   deleteAccountDailog() async {
     await dialogAnimate(context,
         StatefulBuilder(builder: (BuildContext context, StateSetter setStater) {
-          return StatefulBuilder(
-              builder: (BuildContext context, StateSetter setStater) {
-                return AlertDialog(
-                  shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.all(Radius.circular(5.0))),
-                  content: Text(
-                    getTranslated(context, 'Delete Account') ?? 'Delete Account',
-                    style: Theme.of(this.context)
-                        .textTheme
-                        .subtitle1!
-                        .copyWith(color: Theme.of(context).colorScheme.fontColor),
-                  ),
-                  actions: <Widget>[
-                    new TextButton(
-                        child: Text(
-                          getTranslated(context, 'NO')!,
-                          style: Theme.of(this.context).textTheme.subtitle2!.copyWith(
-                              color: Theme.of(context).colorScheme.lightBlack,
-                              fontWeight: FontWeight.bold),
-                        ),
-                        onPressed: () {
-                          Navigator.of(context).pop(false);
-                        }),
-                    new TextButton(
-                        child: Text(
-                          getTranslated(context, 'YES')!,
-                          style: Theme.of(this.context).textTheme.subtitle2!.copyWith(
-                              color: Theme.of(context).colorScheme.fontColor,
-                              fontWeight: FontWeight.bold),
-                        ),
-                        onPressed: () {
-                          deleteAccount(CUR_USERID);
-                          SettingProvider settingProvider =
-                          Provider.of<SettingProvider>(context, listen: false);
-                          settingProvider.clearUserSession(context);
-                          //favList.clear();
-                          Navigator.of(context).pushNamedAndRemoveUntil(
-                              '/home', (Route<dynamic> route) => false);
-                        })
-                  ],
-                );
-              });
-        }));
+      return StatefulBuilder(
+          builder: (BuildContext context, StateSetter setStater) {
+        return AlertDialog(
+          shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.all(Radius.circular(5.0))),
+          content: Text(
+            getTranslated(context, 'DELETE_ACCOUNT') ?? 'Delete Account',
+            style: Theme.of(this.context)
+                .textTheme
+                .subtitle1!
+                .copyWith(color: Theme.of(context).colorScheme.fontColor),
+          ),
+          actions: <Widget>[
+            new TextButton(
+                child: Text(
+                  getTranslated(context, 'NO')!,
+                  style: Theme.of(this.context).textTheme.subtitle2!.copyWith(
+                      color: Theme.of(context).colorScheme.lightBlack,
+                      fontWeight: FontWeight.bold),
+                ),
+                onPressed: () {
+                  Navigator.of(context).pop(false);
+                }),
+            new TextButton(
+                child: Text(
+                  getTranslated(context, 'YES')!,
+                  style: Theme.of(this.context).textTheme.subtitle2!.copyWith(
+                      color: Theme.of(context).colorScheme.fontColor,
+                      fontWeight: FontWeight.bold),
+                ),
+                onPressed: () {
+                  deleteAccount(CUR_USERID);
+                  SettingProvider settingProvider =
+                      Provider.of<SettingProvider>(context, listen: false);
+                  settingProvider.clearUserSession(context);
+                  //favList.clear();
+                  Navigator.of(context).pushNamedAndRemoveUntil(
+                      '/home', (Route<dynamic> route) => false);
+                })
+          ],
+        );
+      });
+    }));
   }
 
   logOutDailog() async {
     await dialogAnimate(context,
         StatefulBuilder(builder: (BuildContext context, StateSetter setStater) {
-          return StatefulBuilder(
-              builder: (BuildContext context, StateSetter setStater) {
-                return AlertDialog(
-                  shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.all(Radius.circular(5.0))),
-                  content: Text(
-                    getTranslated(context, 'LOGOUTTXT')!,
-                    style: Theme.of(this.context)
-                        .textTheme
-                        .subtitle1!
-                        .copyWith(color: Theme.of(context).colorScheme.fontColor),
-                  ),
-                  actions: <Widget>[
-                    new TextButton(
-                        child: Text(
-                          getTranslated(context, 'NO')!,
-                          style: Theme.of(this.context).textTheme.subtitle2!.copyWith(
-                              color: Theme.of(context).colorScheme.lightBlack,
-                              fontWeight: FontWeight.bold),
-                        ),
-                        onPressed: () {
-                          Navigator.of(context).pop(false);
-                        }),
-                    new TextButton(
-                        child: Text(
-                          getTranslated(context, 'YES')!,
-                          style: Theme.of(this.context).textTheme.subtitle2!.copyWith(
-                              color: Theme.of(context).colorScheme.fontColor,
-                              fontWeight: FontWeight.bold),
-                        ),
-                        onPressed: () {
-                          SettingProvider settingProvider =
-                          Provider.of<SettingProvider>(context, listen: false);
-                          settingProvider.clearUserSession(context);
-                          //favList.clear();
-                          Navigator.of(context).pushNamedAndRemoveUntil(
-                              '/home', (Route<dynamic> route) => false);
-                        })
-                  ],
-                );
-              });
-        }));
+      return StatefulBuilder(
+          builder: (BuildContext context, StateSetter setStater) {
+        return AlertDialog(
+          shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.all(Radius.circular(5.0))),
+          content: Text(
+            getTranslated(context, 'LOGOUTTXT')!,
+            style: Theme.of(this.context)
+                .textTheme
+                .subtitle1!
+                .copyWith(color: Theme.of(context).colorScheme.fontColor),
+          ),
+          actions: <Widget>[
+            new TextButton(
+                child: Text(
+                  getTranslated(context, 'NO')!,
+                  style: Theme.of(this.context).textTheme.subtitle2!.copyWith(
+                      color: Theme.of(context).colorScheme.lightBlack,
+                      fontWeight: FontWeight.bold),
+                ),
+                onPressed: () {
+                  Navigator.of(context).pop(false);
+                }),
+            new TextButton(
+                child: Text(
+                  getTranslated(context, 'YES')!,
+                  style: Theme.of(this.context).textTheme.subtitle2!.copyWith(
+                      color: Theme.of(context).colorScheme.fontColor,
+                      fontWeight: FontWeight.bold),
+                ),
+                onPressed: () {
+                  SettingProvider settingProvider =
+                      Provider.of<SettingProvider>(context, listen: false);
+                  settingProvider.clearUserSession(context);
+                  //favList.clear();
+                  Navigator.of(context).pushNamedAndRemoveUntil(
+                      '/home', (Route<dynamic> route) => false);
+                })
+          ],
+        );
+      });
+    }));
   }
 
   @override
@@ -979,12 +983,12 @@ class StateProfile extends State<MyProfile> with TickerProviderStateMixin {
     languageList = [
       getTranslated(context, 'ENGLISH_LAN'),
       getTranslated(context, 'HINDI_LAN'),
-      getTranslated(context, 'CHINESE_LAN'),
-      getTranslated(context, 'SPANISH_LAN'),
-      getTranslated(context, 'ARABIC_LAN'),
-      getTranslated(context, 'RUSSIAN_LAN'),
-      getTranslated(context, 'JAPANISE_LAN'),
-      getTranslated(context, 'GERMAN_LAN')
+      // getTranslated(context, 'CHINESE_LAN'),
+      // getTranslated(context, 'SPANISH_LAN'),
+      // getTranslated(context, 'ARABIC_LAN'),
+      // getTranslated(context, 'RUSSIAN_LAN'),
+      // getTranslated(context, 'JAPANISE_LAN'),
+      // getTranslated(context, 'GERMAN_LAN')
     ];
     themeList = [
       getTranslated(context, 'SYSTEM_DEFAULT'),
@@ -1027,24 +1031,24 @@ class StateProfile extends State<MyProfile> with TickerProviderStateMixin {
             child: Consumer<UserProvider>(builder: (context, userProvider, _) {
               return CUR_USERID != null
                   ? FutureBuilder(
-                  future: userDetails(),
-                  builder: (BuildContext context, AsyncSnapshot snapshot) {
-                    if (snapshot.hasData) {
-                      UserDetails? data = snapshot.data;
-                      // user.setEmail("${data!.date![0].email}");
-                      // user.setName("${data.date![0].username}");
-                      print(
-                          "Profile Data ========================> ${data!.date![0].proPic}");
-                      return data.date![0].proPic != null
-                          ? Image.network(
-                          "$imageUrl${data.date![0].proPic}")
-                          : Image.asset("assets/images/placeholder.png");
-                    } else if (snapshot.hasError) {
-                      return Icon(Icons.error_outline);
-                    } else {
-                      return Center(child: CircularProgressIndicator());
-                    }
-                  })
+                      future: userDetails(),
+                      builder: (BuildContext context, AsyncSnapshot snapshot) {
+                        if (snapshot.hasData) {
+                          UserDetails? data = snapshot.data;
+                          // user.setEmail("${data!.date![0].email}");
+                          // user.setName("${data.date![0].username}");
+                          print(
+                              "Profile Data ========================> ${data!.date![0].proPic}");
+                          return data.date![0].proPic != null
+                              ? Image.network(
+                                  "$imageUrl${data.date![0].proPic}")
+                              : Image.asset("assets/images/placeholder.png");
+                        } else if (snapshot.hasError) {
+                          return Icon(Icons.error_outline);
+                        } else {
+                          return Center(child: CircularProgressIndicator());
+                        }
+                      })
                   : imagePlaceHolder(62, context);
             }),
           ),
@@ -1145,24 +1149,24 @@ class StateProfile extends State<MyProfile> with TickerProviderStateMixin {
                           onTap: () => getImage(ImgSource.Both),
                           child: bankPass != null
                               ? SizedBox(
-                            height: 30,
-                            width:
-                            MediaQuery.of(context).size.width * 0.9,
-                            child: Image.file(
-                              File(bankPass.path),
-                              fit: BoxFit.cover,
-                              height: 30,
-                              width:
-                              MediaQuery.of(context).size.width * 0.9,
-                            ),
-                          )
+                                  height: 30,
+                                  width:
+                                      MediaQuery.of(context).size.width * 0.9,
+                                  child: Image.file(
+                                    File(bankPass.path),
+                                    fit: BoxFit.cover,
+                                    height: 30,
+                                    width:
+                                        MediaQuery.of(context).size.width * 0.9,
+                                  ),
+                                )
                               : Container(
-                              height: 50,
-                              width:
-                              MediaQuery.of(context).size.width * 0.6,
-                              color: colors.primary,
-                              alignment: Alignment.center,
-                              child: Text("Edit Bank passBook"))),
+                                  height: 50,
+                                  width:
+                                      MediaQuery.of(context).size.width * 0.6,
+                                  color: colors.primary,
+                                  alignment: Alignment.center,
+                                  child: Text("Edit Bank passBook"))),
                     ),
                     saveButton(getTranslated(context, "SAVE_LBL")!, () {
                       validateAndSave(_changeUserDetailsKey);
@@ -1191,9 +1195,9 @@ class StateProfile extends State<MyProfile> with TickerProviderStateMixin {
   }
 
   Widget bottomsheetLabel(String labelName) => Padding(
-    padding: const EdgeInsets.only(top: 30.0, bottom: 20),
-    child: getHeading(labelName),
-  );
+        padding: const EdgeInsets.only(top: 30.0, bottom: 20),
+        child: getHeading(labelName),
+      );
 
   void _imgFromGallery() async {
     var result = await FilePicker.platform.pickFiles();
@@ -1219,7 +1223,7 @@ class StateProfile extends State<MyProfile> with TickerProviderStateMixin {
         request.files.add(pic);
         if (bankPass != null) {
           var bankPas =
-          await http.MultipartFile.fromPath("bank_pass", bankPass.path);
+              await http.MultipartFile.fromPath("bank_pass", bankPass.path);
           request.files.add(bankPas);
         }
 
@@ -1240,7 +1244,7 @@ class StateProfile extends State<MyProfile> with TickerProviderStateMixin {
             image = i[IMAGE];
           }
           var settingProvider =
-          Provider.of<SettingProvider>(context, listen: false);
+              Provider.of<SettingProvider>(context, listen: false);
           settingProvider.setPrefrence(IMAGE, image!);
           var userProvider = Provider.of<UserProvider>(context, listen: false);
           userProvider.setProfilePic(image!);
@@ -1261,78 +1265,78 @@ class StateProfile extends State<MyProfile> with TickerProviderStateMixin {
   }
 
   Widget setNameField(String userName) => Padding(
-    padding: const EdgeInsets.symmetric(vertical: 8.0, horizontal: 15.0),
-    child: Container(
-      padding:
-      EdgeInsets.only(bottom: MediaQuery.of(context).viewInsets.bottom),
-      decoration: BoxDecoration(
-        color: Theme.of(context).colorScheme.white,
-        borderRadius: BorderRadius.circular(10.0),
-      ),
-      child: Padding(
-        padding:
-        const EdgeInsets.symmetric(horizontal: 10.0, vertical: 5.0),
-        child: TextFormField(
-          //initialValue: nameController.text,
-          style: TextStyle(
-              color: Theme.of(context).colorScheme.fontColor,
-              fontWeight: FontWeight.bold),
-          controller: nameController,
-          decoration: InputDecoration(
-              label: Text(
-                getTranslated(
-                  context,
-                  "NAME_LBL",
-                )!,
-                style: TextStyle(
-                  color: Theme.of(context).colorScheme.primary,
-                ),
-              ),
-              fillColor: Theme.of(context).colorScheme.primary,
-              border: InputBorder.none),
-          validator: (val) => validateUserName(
-              val!,
-              getTranslated(context, 'USER_REQUIRED'),
-              getTranslated(context, 'USER_LENGTH')),
+        padding: const EdgeInsets.symmetric(vertical: 8.0, horizontal: 15.0),
+        child: Container(
+          padding:
+              EdgeInsets.only(bottom: MediaQuery.of(context).viewInsets.bottom),
+          decoration: BoxDecoration(
+            color: Theme.of(context).colorScheme.white,
+            borderRadius: BorderRadius.circular(10.0),
+          ),
+          child: Padding(
+            padding:
+                const EdgeInsets.symmetric(horizontal: 10.0, vertical: 5.0),
+            child: TextFormField(
+              //initialValue: nameController.text,
+              style: TextStyle(
+                  color: Theme.of(context).colorScheme.fontColor,
+                  fontWeight: FontWeight.bold),
+              controller: nameController,
+              decoration: InputDecoration(
+                  label: Text(
+                    getTranslated(
+                      context,
+                      "NAME_LBL",
+                    )!,
+                    style: TextStyle(
+                      color: Theme.of(context).colorScheme.primary,
+                    ),
+                  ),
+                  fillColor: Theme.of(context).colorScheme.primary,
+                  border: InputBorder.none),
+              validator: (val) => validateUserName(
+                  val!,
+                  getTranslated(context, 'USER_REQUIRED'),
+                  getTranslated(context, 'USER_LENGTH')),
+            ),
+          ),
         ),
-      ),
-    ),
-  );
+      );
 
   Widget setEmailField(String email) => Padding(
-    padding: const EdgeInsets.symmetric(vertical: 8.0, horizontal: 15.0),
-    child: Container(
-      padding:
-      EdgeInsets.only(bottom: MediaQuery.of(context).viewInsets.bottom),
-      decoration: BoxDecoration(
-        color: Theme.of(context).colorScheme.white,
-        borderRadius: BorderRadius.circular(10.0),
-      ),
-      child: Padding(
-        padding:
-        const EdgeInsets.symmetric(horizontal: 10.0, vertical: 5.0),
-        child: TextFormField(
-          style: TextStyle(
-              color: Theme.of(context).colorScheme.fontColor,
-              fontWeight: FontWeight.bold),
-          controller: emailController,
-          decoration: InputDecoration(
-              label: Text(
-                getTranslated(context, "EMAILHINT_LBL")!,
-                style: TextStyle(
-                  color: Theme.of(context).colorScheme.primary,
-                ),
-              ),
-              fillColor: Theme.of(context).colorScheme.primary,
-              border: InputBorder.none),
-          validator: (val) => validateEmail(
-              val!,
-              getTranslated(context, 'EMAIL_REQUIRED'),
-              getTranslated(context, 'VALID_EMAIL')),
+        padding: const EdgeInsets.symmetric(vertical: 8.0, horizontal: 15.0),
+        child: Container(
+          padding:
+              EdgeInsets.only(bottom: MediaQuery.of(context).viewInsets.bottom),
+          decoration: BoxDecoration(
+            color: Theme.of(context).colorScheme.white,
+            borderRadius: BorderRadius.circular(10.0),
+          ),
+          child: Padding(
+            padding:
+                const EdgeInsets.symmetric(horizontal: 10.0, vertical: 5.0),
+            child: TextFormField(
+              style: TextStyle(
+                  color: Theme.of(context).colorScheme.fontColor,
+                  fontWeight: FontWeight.bold),
+              controller: emailController,
+              decoration: InputDecoration(
+                  label: Text(
+                    getTranslated(context, "EMAILHINT_LBL")!,
+                    style: TextStyle(
+                      color: Theme.of(context).colorScheme.primary,
+                    ),
+                  ),
+                  fillColor: Theme.of(context).colorScheme.primary,
+                  border: InputBorder.none),
+              validator: (val) => validateEmail(
+                  val!,
+                  getTranslated(context, 'EMAIL_REQUIRED'),
+                  getTranslated(context, 'VALID_EMAIL')),
+            ),
+          ),
         ),
-      ),
-    ),
-  );
+      );
 
   Widget saveButton(String title, VoidCallback? onBtnSelected) {
     return Row(
@@ -1340,7 +1344,7 @@ class StateProfile extends State<MyProfile> with TickerProviderStateMixin {
         Expanded(
           child: Padding(
             padding:
-            const EdgeInsets.symmetric(horizontal: 15.0, vertical: 8.0),
+                const EdgeInsets.symmetric(horizontal: 15.0, vertical: 8.0),
             child: MaterialButton(
               height: 45.0,
               textColor: Theme.of(context).colorScheme.white,

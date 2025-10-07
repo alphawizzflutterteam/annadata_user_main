@@ -11,6 +11,7 @@
   "FAQS": "Faqs",
   "ABOUT_LBL": "About Us",
   "LOGOUT": "Logout",
+  "DELETE_ACCOUNT": "Delete Account",
   "ALL_CAT": "All Categories",
   "ADD_CART": "ADD TO CART",
   "CART": "Cart",
@@ -44,7 +45,7 @@
   "DISCRIPTION2": "We're the eShop and here to make your life easier. Just relax and let's get started",
   "DISCRIPTION3": "Special for you. Free delivered fees for many cities.",
   "GET_STARTED": "Get Started",
-  "WELCOME_ESHOP": "Welcome to Annadata",
+  "WELCOME_ESHOP": "Welcome to Krishi Seva",
   "ECOMMERCE_APP_FOR_ALL_BUSINESS": "The alphaPlatinum app for Welall business",
   "FORGOT_PASSWORD_LBL": "Forgot Password?",
   "FORGOT_LBL": "Forgot?",
@@ -261,6 +262,7 @@
   "MYTRANSACTION": "My Transactions",
   "CURBAL_LBL": "Current Balance",
   "ADD_MONEY": "Add Money",
+  "WITHDRAW": "Withdraw",
   "AMOUNT": "Amount",
   "MSG": "Message",
   "SEND": "Send",
@@ -347,5 +349,29 @@
   "MIN_CART_AMT": "Your amount is lower than minimum order amount",
   "SEarchHint" : "Search for desired product",
   "WRONGOTP" : "Wrong OTP. Please check Your OTP",
-  "CART_OUT_OF_STOCK_MSG": "Some of products are out of stock. Add these product in save in later or remove from cart..!"
+  "CART_OUT_OF_STOCK_MSG": "Some of products are out of stock. Add these product in save in later or remove from cart..!",
+  "AVAILABLE_BALANCE": "Available Balance",
+  "SELECT_WITHDRAW": "Select Withdrawal Method",
+  "UPI_SECTION": "UPI",
+  "BANK_SECTION": "Bank",
+  "ACCOUNT_HOLDER_NAME": "Account Holder Name",
+  "ACCOUNT_NUMBER": "Account Number",
+  "IFSC_CODE": "IFSC Code",
+  "BANK_NAME": "Bank Name",
+  "REMARK": "Remarks",
+  "ACCOUNT_TYPE": "Account Type",
+  "SELECT_ACCOUNT_TYPE": "Select Account Type",
+  "REMARK": "Remark (optional)",
+  "ADD_ADDITIONAL": "Any additional information...",
+  "SELECT_METHOD": "Select Method",
+  "ENTER_AMOUNT":"Enter Amount"
+
+
+
+
+
+
+
+
+
 }
