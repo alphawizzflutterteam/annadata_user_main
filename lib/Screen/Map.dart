@@ -117,7 +117,7 @@ class _MapState extends State<Map> {
               ),
             ),
             ElevatedButton(
-              style: ElevatedButton.styleFrom(primary: colors.primary),
+              style: ElevatedButton.styleFrom(backgroundColor: colors.primary),
               child: Text("Update Location",style: TextStyle(fontWeight: FontWeight.bold),),
               onPressed: () {
                 if (widget.from == getTranslated(context, 'ADDADDRESS')) {

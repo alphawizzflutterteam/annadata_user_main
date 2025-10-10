@@ -1,6 +1,7 @@
 import 'dart:async';
 
-import 'package:connectivity/connectivity.dart';
+// import 'package:connectivity/connectivity.dart';
+import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:eshop_multivendor/Provider/UserProvider.dart';
 import 'package:eshop_multivendor/Screen/Cart.dart';
 import 'package:eshop_multivendor/Screen/Favorite.dart';
@@ -270,7 +271,7 @@ noIntText(BuildContext context) {
       child: Text(getTranslated(context, 'NO_INTERNET')!,
           style: Theme.of(context)
               .textTheme
-              .headline5!
+              .headlineSmall!
               .copyWith(color: colors.primary, fontWeight: FontWeight.normal)));
 }
 
@@ -279,7 +280,7 @@ noIntDec(BuildContext context) {
     padding: EdgeInsetsDirectional.only(top: 30.0, start: 30.0, end: 30.0),
     child: Text(getTranslated(context, 'NO_INTERNET_DISC')!,
         textAlign: TextAlign.center,
-        style: Theme.of(context).textTheme.headline6!.copyWith(
+        style: Theme.of(context).textTheme.titleLarge!.copyWith(
               color: Theme.of(context).colorScheme.lightBlack2,
               fontWeight: FontWeight.normal,
             )),

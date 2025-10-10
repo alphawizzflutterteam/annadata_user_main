@@ -12,7 +12,7 @@ import 'package:eshop_multivendor/Screen/Favorite.dart';
 import 'package:eshop_multivendor/Screen/Login.dart';
 import 'package:eshop_multivendor/Screen/MyProfile.dart';
 import 'package:eshop_multivendor/Screen/Product_Detail.dart';
-import 'package:firebase_dynamic_links/firebase_dynamic_links.dart';
+// import 'package:firebase_dynamic_links/firebase_dynamic_links.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_svg/svg.dart';
@@ -39,8 +39,9 @@ class _HomePageState extends State<Dashboard> with TickerProviderStateMixin {
 
   @override
   void initState() {
-    SystemChrome.setEnabledSystemUIOverlays(
-        [SystemUiOverlay.top, SystemUiOverlay.bottom]);
+    // SystemChrome.setEnabledSystemUIOverlays(
+    //     [SystemUiOverlay.top, SystemUiOverlay.bottom]);
+    SystemChrome.setEnabledSystemUIMode(SystemUiMode.manual, overlays: [SystemUiOverlay.bottom]);
     SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle(
       statusBarColor: Colors.transparent,
       statusBarIconBrightness: Brightness.light,
@@ -186,14 +187,14 @@ class _HomePageState extends State<Dashboard> with TickerProviderStateMixin {
                 content: Text("Are you sure you want to exit?"),
                 actions: <Widget>[
                   ElevatedButton(
-                    style: ElevatedButton.styleFrom(primary: colors.primary),
+                    style: ElevatedButton.styleFrom(backgroundColor: colors.primary),
                     child: Text("YES"),
                     onPressed: () {
                       SystemNavigator.pop();
                     },
                   ),
                   ElevatedButton(
-                    style: ElevatedButton.styleFrom(primary: colors.primary),
+                    style: ElevatedButton.styleFrom(backgroundColor: colors.primary),
                     child: Text("NO"),
                     onPressed: () {
                       Navigator.of(context).pop();

@@ -163,7 +163,7 @@ class _WithdrawPageState extends State<WithdrawPage> {
                   CUR_CURRENCY! +
                       " " +
                       double.parse(userProvider.curBalance).toStringAsFixed(2),
-                  style: Theme.of(context).textTheme.headline6!.copyWith(
+                  style: Theme.of(context).textTheme.titleLarge!.copyWith(
                       color: Theme.of(context).colorScheme.fontColor,
                       fontWeight: FontWeight.bold));
             }),

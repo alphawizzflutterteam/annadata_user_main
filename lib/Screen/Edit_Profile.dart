@@ -10,7 +10,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:image_cropper/image_cropper.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:image_picker_gallery_camera/image_picker_gallery_camera.dart';
+// import 'package:image_picker_gallery_camera/image_picker_gallery_camera.dart';
 
 class EditProfile extends StatefulWidget {
   const EditProfile({Key? key}) : super(key: key);
@@ -36,7 +36,7 @@ class _EditProfileState extends State<EditProfile> {
   String? typeImage;
 
   Future getImage() async {
-    final pickedFile = await picker.getImage(source: ImageSource.gallery);
+    final pickedFile = await picker.pickImage(source: ImageSource.gallery);
 
     setState(() {
       if (pickedFile != null) {
@@ -50,13 +50,26 @@ class _EditProfileState extends State<EditProfile> {
   Future<Null> _cropImage(image) async {
     CroppedFile? croppedFile = await ImageCropper().cropImage(
         sourcePath: image,
-        aspectRatioPresets: Platform.isAndroid
-            ? [
-          CropAspectRatioPreset.square,
-        ]
-            : [
-          CropAspectRatioPreset.square,
-        ],
+      uiSettings: [
+        AndroidUiSettings(toolbarTitle: 'Crop Image',
+          aspectRatioPresets: [
+            CropAspectRatioPreset.square,
+          ],
+        ),
+        IOSUiSettings(title: 'Crop Image',
+          aspectRatioPresets: [
+            CropAspectRatioPreset.square,
+          ],
+        ),
+      ],
+
+      // aspectRatioPresets: Platform.isAndroid
+        //     ? [
+        //   CropAspectRatioPreset.square,
+        // ]
+        //     : [
+        //   CropAspectRatioPreset.square,
+        // ],
        /* androidUiSettings: AndroidUiSettings(
             toolbarTitle: 'ZuqZuq',
             toolbarColor: colors.primary,
@@ -317,7 +330,7 @@ class _EditProfileState extends State<EditProfile> {
               ),
               textButtonTheme: TextButtonThemeData(
                 style: TextButton.styleFrom(
-                  primary: Colors.black, // button text color
+                  textStyle: TextStyle(color: Colors.black), // button text color
                 ),
               ),
             ),

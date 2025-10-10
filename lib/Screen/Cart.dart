@@ -351,7 +351,7 @@
 //                                               'OUT_OF_STOCK_LBL')!,
 //                                           style: Theme.of(context)
 //                                               .textTheme
-//                                               .caption!
+//                                               .bodySmall!
 //                                               .copyWith(
 //                                             color: Colors.red,
 //                                             fontWeight:
@@ -400,7 +400,7 @@
 //                                     cartList[index].productList![0].name!,
 //                                     style: Theme.of(context)
 //                                         .textTheme
-//                                         .subtitle1!
+//                                         .titleMedium!
 //                                         .copyWith(
 //                                         color: Theme.of(context)
 //                                             .colorScheme
@@ -455,7 +455,7 @@
 //                                       overflow: TextOverflow.ellipsis,
 //                                       style: Theme.of(context)
 //                                           .textTheme
-//                                           .subtitle2!
+//                                           .titleSmall!
 //                                           .copyWith(
 //                                         color: Theme.of(context)
 //                                             .colorScheme
@@ -470,7 +470,7 @@
 //                                       val[index],
 //                                       style: Theme.of(context)
 //                                           .textTheme
-//                                           .subtitle2!
+//                                           .titleSmall!
 //                                           .copyWith(
 //                                           color: Theme.of(context)
 //                                               .colorScheme
@@ -498,7 +498,7 @@
 //                                     : "",
 //                                 style: Theme.of(context)
 //                                     .textTheme
-//                                     .overline!
+//                                     .labelSmall!
 //                                     .copyWith(
 //                                     decoration: TextDecoration.lineThrough,
 //                                     letterSpacing: 0.7),
@@ -784,7 +784,7 @@
 //                                   cartList[index].productList![0].name!,
 //                                   style: Theme.of(context)
 //                                       .textTheme
-//                                       .subtitle2!
+//                                       .titleSmall!
 //                                       .copyWith(
 //                                       color: Theme.of(context)
 //                                           .colorScheme
@@ -835,7 +835,7 @@
 //                                     overflow: TextOverflow.ellipsis,
 //                                     style: Theme.of(context)
 //                                         .textTheme
-//                                         .subtitle2!
+//                                         .titleSmall!
 //                                         .copyWith(
 //                                       color: Theme.of(context)
 //                                           .colorScheme
@@ -850,7 +850,7 @@
 //                                     val[index],
 //                                     style: Theme.of(context)
 //                                         .textTheme
-//                                         .subtitle2!
+//                                         .titleSmall!
 //                                         .copyWith(
 //                                         color: Theme.of(context)
 //                                             .colorScheme
@@ -886,7 +886,7 @@
 //                                       overflow: TextOverflow.ellipsis,
 //                                       style: Theme.of(context)
 //                                           .textTheme
-//                                           .overline!
+//                                           .labelSmall!
 //                                           .copyWith(
 //                                           decoration:
 //                                           TextDecoration.lineThrough,
@@ -1191,7 +1191,7 @@
 //                                               'OUT_OF_STOCK_LBL')!,
 //                                           style: Theme.of(context)
 //                                               .textTheme
-//                                               .caption!
+//                                               .bodySmall!
 //                                               .copyWith(
 //                                             color: Colors.red,
 //                                             fontWeight:
@@ -1247,7 +1247,7 @@
 //                                     saveLaterList[index].productList![0].name!,
 //                                     style: Theme.of(context)
 //                                         .textTheme
-//                                         .subtitle1!
+//                                         .titleMedium!
 //                                         .copyWith(
 //                                         color: Theme.of(context)
 //                                             .colorScheme
@@ -1294,7 +1294,7 @@
 //                                     : "",
 //                                 style: Theme.of(context)
 //                                     .textTheme
-//                                     .overline!
+//                                     .labelSmall!
 //                                     .copyWith(
 //                                     decoration: TextDecoration.lineThrough,
 //                                     letterSpacing: 0.7),
@@ -1461,7 +1461,7 @@
 //                                     BorderRadiusDirectional.circular(10)),
 //                                 child: TextField(
 //                                   controller: promoC,
-//                                   style: Theme.of(context).textTheme.subtitle2,
+//                                   style: Theme.of(context).textTheme.titleSmall,
 //                                   decoration: InputDecoration(
 //                                     contentPadding:
 //                                     EdgeInsets.symmetric(horizontal: 10),
@@ -1536,7 +1536,7 @@
 //                           padding: const EdgeInsets.symmetric(vertical: 18.0),
 //                           child: Text(
 //                             getTranslated(context, 'Choose_PROMO') ?? '',
-//                             style: Theme.of(context).textTheme.subtitle1!.copyWith(
+//                             style: Theme.of(context).textTheme.titleMedium!.copyWith(
 //                                 color: Theme.of(context).colorScheme.fontColor),
 //                           ),
 //                         ),
@@ -2258,7 +2258,7 @@
 //                                 context, 'SAVEFORLATER_BTN')!,
 //                             style: Theme.of(context)
 //                                 .textTheme
-//                                 .subtitle1!
+//                                 .titleMedium!
 //                                 .copyWith(
 //                                 color: Theme.of(context)
 //                                     .colorScheme
@@ -2308,7 +2308,7 @@
 //                           readOnly: true,
 //                           style: Theme.of(context)
 //                               .textTheme
-//                               .subtitle2,
+//                               .titleSmall,
 //                           decoration: InputDecoration(
 //                             contentPadding:
 //                             EdgeInsets.symmetric(
@@ -2366,7 +2366,7 @@
 //                               " ${oriPrice.toStringAsFixed(2)}",
 //                           style: Theme.of(context)
 //                               .textTheme
-//                               .subtitle1!
+//                               .titleMedium!
 //                               .copyWith(
 //                               color: Theme.of(context)
 //                                   .colorScheme
@@ -2384,7 +2384,7 @@
 //                               context, 'PROMO_CODE_DIS_LBL')!,
 //                           style: Theme.of(context)
 //                               .textTheme
-//                               .caption!
+//                               .bodySmall!
 //                               .copyWith(
 //                               color: Theme.of(context)
 //                                   .colorScheme
@@ -2396,7 +2396,7 @@
 //                               promoAmt.toString(),
 //                           style: Theme.of(context)
 //                               .textTheme
-//                               .caption!
+//                               .bodySmall!
 //                               .copyWith(
 //                               color: Theme.of(context)
 //                                   .colorScheme
@@ -2464,7 +2464,7 @@
 //   noCartText(BuildContext context) {
 //     return Container(
 //         child: Text(getTranslated(context, 'NO_CART')!,
-//             style: Theme.of(context).textTheme.headline5!.copyWith(
+//             style: Theme.of(context).textTheme.headlineSmall!.copyWith(
 //                 color: colors.primary, fontWeight: FontWeight.normal)));
 //   }
 //
@@ -2473,7 +2473,7 @@
 //       padding: EdgeInsetsDirectional.only(top: 30.0, start: 30.0, end: 30.0),
 //       child: Text(getTranslated(context, 'CART_DESC')!,
 //           textAlign: TextAlign.center,
-//           style: Theme.of(context).textTheme.headline6!.copyWith(
+//           style: Theme.of(context).textTheme.titleLarge!.copyWith(
 //             color: Theme.of(context).colorScheme.lightBlack2,
 //             fontWeight: FontWeight.normal,
 //           )),
@@ -2499,7 +2499,7 @@
 //             ),
 //             child: Text(getTranslated(context, 'SHOP_NOW')!,
 //                 textAlign: TextAlign.center,
-//                 style: Theme.of(context).textTheme.headline6!.copyWith(
+//                 style: Theme.of(context).textTheme.titleLarge!.copyWith(
 //                     color: Colors.white70))),
 //         onPressed: () {
 //           Navigator.of(context).pushNamedAndRemoveUntil(
@@ -3371,7 +3371,7 @@
 //                         addressList[selectedAddress!].country! +
 //                         ", " +
 //                         addressList[selectedAddress!].pincode!,
-//                     style: Theme.of(context).textTheme.caption!.copyWith(
+//                     style: Theme.of(context).textTheme.bodySmall!.copyWith(
 //                         color: Theme.of(context).colorScheme.lightBlack),
 //                   ),
 //                   Padding(
@@ -3382,7 +3382,7 @@
 //                           addressList[selectedAddress!].mobile!,
 //                           style: Theme.of(context)
 //                               .textTheme
-//                               .caption!
+//                               .bodySmall!
 //                               .copyWith(
 //                               color: Theme.of(context)
 //                                   .colorScheme
@@ -3718,7 +3718,7 @@
 //                               getTranslated(context, 'CONFIRM_ORDER')!,
 //                               style: Theme.of(this.context)
 //                                   .textTheme
-//                                   .subtitle1!
+//                                   .titleMedium!
 //                                   .copyWith(
 //                                   color: Theme.of(context)
 //                                       .colorScheme
@@ -3739,7 +3739,7 @@
 //                                     getTranslated(context, 'SUBTOTAL')!,
 //                                     style: Theme.of(context)
 //                                         .textTheme
-//                                         .subtitle2!
+//                                         .titleSmall!
 //                                         .copyWith(
 //                                         color: Theme.of(context)
 //                                             .colorScheme
@@ -3751,7 +3751,7 @@
 //                                         oriPrice.toStringAsFixed(2),
 //                                     style: Theme.of(context)
 //                                         .textTheme
-//                                         .subtitle2!
+//                                         .titleSmall!
 //                                         .copyWith(
 //                                         color: Theme.of(context)
 //                                             .colorScheme
@@ -3768,7 +3768,7 @@
 //                                     getTranslated(context, 'DELIVERY_CHARGE')!,
 //                                     style: Theme.of(context)
 //                                         .textTheme
-//                                         .subtitle2!
+//                                         .titleSmall!
 //                                         .copyWith(
 //                                         color: Theme.of(context)
 //                                             .colorScheme
@@ -3780,7 +3780,7 @@
 //                                         dCharge.toStringAsFixed(2),
 //                                     style: Theme.of(context)
 //                                         .textTheme
-//                                         .subtitle2!
+//                                         .titleSmall!
 //                                         .copyWith(
 //                                         color: Theme.of(context)
 //                                             .colorScheme
@@ -3799,7 +3799,7 @@
 //                                         context, 'PROMO_CODE_DIS_LBL')!,
 //                                     style: Theme.of(context)
 //                                         .textTheme
-//                                         .subtitle2!
+//                                         .titleSmall!
 //                                         .copyWith(
 //                                         color: Theme.of(context)
 //                                             .colorScheme
@@ -3809,7 +3809,7 @@
 //                                         promoAmt.toStringAsFixed(2),
 //                                     style: Theme.of(context)
 //                                         .textTheme
-//                                         .subtitle2!
+//                                         .titleSmall!
 //                                         .copyWith(
 //                                         color: Theme.of(context)
 //                                             .colorScheme
@@ -3828,7 +3828,7 @@
 //                                     getTranslated(context, 'WALLET_BAL')!,
 //                                     style: Theme.of(context)
 //                                         .textTheme
-//                                         .subtitle2!
+//                                         .titleSmall!
 //                                         .copyWith(
 //                                         color: Theme.of(context)
 //                                             .colorScheme
@@ -3840,7 +3840,7 @@
 //                                         usedBal.toStringAsFixed(2),
 //                                     style: Theme.of(context)
 //                                         .textTheme
-//                                         .subtitle2!
+//                                         .titleSmall!
 //                                         .copyWith(
 //                                         color: Theme.of(context)
 //                                             .colorScheme
@@ -3861,7 +3861,7 @@
 //                                       getTranslated(context, 'TOTAL_PRICE')!,
 //                                       style: Theme.of(context)
 //                                           .textTheme
-//                                           .subtitle2!
+//                                           .titleSmall!
 //                                           .copyWith(
 //                                           color: Theme.of(context)
 //                                               .colorScheme
@@ -3890,7 +3890,7 @@
 //                                   child: TextField(
 //                                     controller: noteC,
 //                                     style:
-//                                     Theme.of(context).textTheme.subtitle2,
+//                                     Theme.of(context).textTheme.titleSmall,
 //                                     decoration: InputDecoration(
 //                                       contentPadding:
 //                                       EdgeInsets.symmetric(horizontal: 10),
@@ -3966,7 +3966,7 @@
 //                               getTranslated(context, 'BANKTRAN')!,
 //                               style: Theme.of(this.context)
 //                                   .textTheme
-//                                   .subtitle1!
+//                                   .titleMedium!
 //                                   .copyWith(
 //                                   color: Theme.of(context)
 //                                       .colorScheme
@@ -3977,7 +3977,7 @@
 //                         Padding(
 //                             padding: EdgeInsets.fromLTRB(20.0, 0, 20.0, 0),
 //                             child: Text(getTranslated(context, 'BANK_INS')!,
-//                                 style: Theme.of(context).textTheme.caption)),
+//                                 style: Theme.of(context).textTheme.bodySmall)),
 //                         Padding(
 //                           padding: const EdgeInsets.symmetric(
 //                               horizontal: 20.0, vertical: 10),
@@ -3985,7 +3985,7 @@
 //                             getTranslated(context, 'ACC_DETAIL')!,
 //                             style: Theme.of(context)
 //                                 .textTheme
-//                                 .subtitle2!
+//                                 .titleSmall!
 //                                 .copyWith(
 //                                 color: Theme.of(context)
 //                                     .colorScheme
@@ -4000,7 +4000,7 @@
 //                             getTranslated(context, 'ACCNAME')! +
 //                                 " : " +
 //                                 acName!,
-//                             style: Theme.of(context).textTheme.subtitle2,
+//                             style: Theme.of(context).textTheme.titleSmall,
 //                           ),
 //                         ),
 //                         Padding(
@@ -4009,7 +4009,7 @@
 //                           ),
 //                           child: Text(
 //                             getTranslated(context, 'ACCNO')! + " : " + acNo!,
-//                             style: Theme.of(context).textTheme.subtitle2,
+//                             style: Theme.of(context).textTheme.titleSmall,
 //                           ),
 //                         ),
 //                         Padding(
@@ -4020,7 +4020,7 @@
 //                             getTranslated(context, 'BANKNAME')! +
 //                                 " : " +
 //                                 bankName!,
-//                             style: Theme.of(context).textTheme.subtitle2,
+//                             style: Theme.of(context).textTheme.titleSmall,
 //                           ),
 //                         ),
 //                         Padding(
@@ -4031,7 +4031,7 @@
 //                             getTranslated(context, 'BANKCODE')! +
 //                                 " : " +
 //                                 bankNo!,
-//                             style: Theme.of(context).textTheme.subtitle2,
+//                             style: Theme.of(context).textTheme.titleSmall,
 //                           ),
 //                         ),
 //                         Padding(
@@ -4042,7 +4042,7 @@
 //                             getTranslated(context, 'EXTRADETAIL')! +
 //                                 " : " +
 //                                 exDetails!,
-//                             style: Theme.of(context).textTheme.subtitle2,
+//                             style: Theme.of(context).textTheme.titleSmall,
 //                           ),
 //                         )
 //                       ]),
@@ -4156,10 +4156,10 @@ import 'package:eshop_multivendor/Provider/SettingProvider.dart';
 import 'package:eshop_multivendor/Provider/UserProvider.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_paystack/flutter_paystack.dart';
+// import 'package:flutter_paystack/flutter_paystack.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:http/http.dart';
-import 'package:paytm/paytm.dart';
+// import 'package:paytm/paytm.dart';
 import 'package:provider/provider.dart';
 import 'package:razorpay_flutter/razorpay_flutter.dart';
 import '../Helper/AppBtn.dart';
@@ -4243,7 +4243,7 @@ class StateCart extends State<Cart> with TickerProviderStateMixin {
   TextEditingController promoC = new TextEditingController();
   TextEditingController noteC = new TextEditingController();
   StateSetter? checkoutState;
-  final paystackPlugin = PaystackPlugin();
+  // final paystackPlugin = PaystackPlugin();
   bool deliverable = false;
   bool saveLater = false, addCart = false;
   bool isOnOff = false;
@@ -4496,7 +4496,7 @@ class StateCart extends State<Cart> with TickerProviderStateMixin {
                                                     'OUT_OF_STOCK_LBL')!,
                                                 style: Theme.of(context)
                                                     .textTheme
-                                                    .caption!
+                                                    .bodySmall!
                                                     .copyWith(
                                                       color: Colors.red,
                                                       fontWeight:
@@ -4545,7 +4545,7 @@ class StateCart extends State<Cart> with TickerProviderStateMixin {
                                     cartList[index].productList![0].name!,
                                     style: Theme.of(context)
                                         .textTheme
-                                        .subtitle1!
+                                        .titleMedium!
                                         .copyWith(
                                             color: Theme.of(context)
                                                 .colorScheme
@@ -4600,7 +4600,7 @@ class StateCart extends State<Cart> with TickerProviderStateMixin {
                                           overflow: TextOverflow.ellipsis,
                                           style: Theme.of(context)
                                               .textTheme
-                                              .subtitle2!
+                                              .titleSmall!
                                               .copyWith(
                                                 color: Theme.of(context)
                                                     .colorScheme
@@ -4615,7 +4615,7 @@ class StateCart extends State<Cart> with TickerProviderStateMixin {
                                           val[index],
                                           style: Theme.of(context)
                                               .textTheme
-                                              .subtitle2!
+                                              .titleSmall!
                                               .copyWith(
                                                   color: Theme.of(context)
                                                       .colorScheme
@@ -4643,7 +4643,7 @@ class StateCart extends State<Cart> with TickerProviderStateMixin {
                                     : "",
                                 style: Theme.of(context)
                                     .textTheme
-                                    .overline!
+                                    .labelSmall!
                                     .copyWith(
                                         decoration: TextDecoration.lineThrough,
                                         letterSpacing: 0.7),
@@ -4929,7 +4929,7 @@ class StateCart extends State<Cart> with TickerProviderStateMixin {
                                   cartList[index].productList![0].name!,
                                   style: Theme.of(context)
                                       .textTheme
-                                      .subtitle2!
+                                      .titleSmall!
                                       .copyWith(
                                           color: Theme.of(context)
                                               .colorScheme
@@ -4980,7 +4980,7 @@ class StateCart extends State<Cart> with TickerProviderStateMixin {
                                         overflow: TextOverflow.ellipsis,
                                         style: Theme.of(context)
                                             .textTheme
-                                            .subtitle2!
+                                            .titleSmall!
                                             .copyWith(
                                               color: Theme.of(context)
                                                   .colorScheme
@@ -4995,7 +4995,7 @@ class StateCart extends State<Cart> with TickerProviderStateMixin {
                                         val[index],
                                         style: Theme.of(context)
                                             .textTheme
-                                            .subtitle2!
+                                            .titleSmall!
                                             .copyWith(
                                                 color: Theme.of(context)
                                                     .colorScheme
@@ -5031,7 +5031,7 @@ class StateCart extends State<Cart> with TickerProviderStateMixin {
                                       overflow: TextOverflow.ellipsis,
                                       style: Theme.of(context)
                                           .textTheme
-                                          .overline!
+                                          .labelSmall!
                                           .copyWith(
                                               decoration:
                                                   TextDecoration.lineThrough,
@@ -5336,7 +5336,7 @@ class StateCart extends State<Cart> with TickerProviderStateMixin {
                                                     'OUT_OF_STOCK_LBL')!,
                                                 style: Theme.of(context)
                                                     .textTheme
-                                                    .caption!
+                                                    .bodySmall!
                                                     .copyWith(
                                                       color: Colors.red,
                                                       fontWeight:
@@ -5392,7 +5392,7 @@ class StateCart extends State<Cart> with TickerProviderStateMixin {
                                     saveLaterList[index].productList![0].name!,
                                     style: Theme.of(context)
                                         .textTheme
-                                        .subtitle1!
+                                        .titleMedium!
                                         .copyWith(
                                             color: Theme.of(context)
                                                 .colorScheme
@@ -5439,7 +5439,7 @@ class StateCart extends State<Cart> with TickerProviderStateMixin {
                                     : "",
                                 style: Theme.of(context)
                                     .textTheme
-                                    .overline!
+                                    .labelSmall!
                                     .copyWith(
                                         decoration: TextDecoration.lineThrough,
                                         letterSpacing: 0.7),
@@ -5606,7 +5606,7 @@ class StateCart extends State<Cart> with TickerProviderStateMixin {
                                     BorderRadiusDirectional.circular(10)),
                             child: TextField(
                               controller: promoC,
-                              style: Theme.of(context).textTheme.subtitle2,
+                              style: Theme.of(context).textTheme.titleSmall,
                               decoration: InputDecoration(
                                 contentPadding:
                                     EdgeInsets.symmetric(horizontal: 10),
@@ -5681,7 +5681,7 @@ class StateCart extends State<Cart> with TickerProviderStateMixin {
                       padding: const EdgeInsets.symmetric(vertical: 18.0),
                       child: Text(
                         getTranslated(context, 'Choose_PROMO') ?? '',
-                        style: Theme.of(context).textTheme.subtitle1!.copyWith(
+                        style: Theme.of(context).textTheme.titleMedium!.copyWith(
                             color: Theme.of(context).colorScheme.fontColor),
                       ),
                     ),
@@ -6401,7 +6401,7 @@ class StateCart extends State<Cart> with TickerProviderStateMixin {
                                                 context, 'SAVEFORLATER_BTN')!,
                                             style: Theme.of(context)
                                                 .textTheme
-                                                .subtitle1!
+                                                .titleMedium!
                                                 .copyWith(
                                                     color: Theme.of(context)
                                                         .colorScheme
@@ -6451,7 +6451,7 @@ class StateCart extends State<Cart> with TickerProviderStateMixin {
                                           readOnly: true,
                                           style: Theme.of(context)
                                               .textTheme
-                                              .subtitle2,
+                                              .titleSmall,
                                           decoration: InputDecoration(
                                             contentPadding:
                                                 EdgeInsets.symmetric(
@@ -6511,7 +6511,7 @@ class StateCart extends State<Cart> with TickerProviderStateMixin {
                                         " ${oriPrice.toStringAsFixed(2)}",
                                     style: Theme.of(context)
                                         .textTheme
-                                        .subtitle1!
+                                        .titleMedium!
                                         .copyWith(
                                             color: Theme.of(context)
                                                 .colorScheme
@@ -6529,7 +6529,7 @@ class StateCart extends State<Cart> with TickerProviderStateMixin {
                                               context, 'PROMO_CODE_DIS_LBL')!,
                                           style: Theme.of(context)
                                               .textTheme
-                                              .caption!
+                                              .bodySmall!
                                               .copyWith(
                                                   color: Theme.of(context)
                                                       .colorScheme
@@ -6541,7 +6541,7 @@ class StateCart extends State<Cart> with TickerProviderStateMixin {
                                               promoAmt.toString(),
                                           style: Theme.of(context)
                                               .textTheme
-                                              .caption!
+                                              .bodySmall!
                                               .copyWith(
                                                   color: Theme.of(context)
                                                       .colorScheme
@@ -6609,7 +6609,7 @@ class StateCart extends State<Cart> with TickerProviderStateMixin {
   noCartText(BuildContext context) {
     return Container(
         child: Text(getTranslated(context, 'NO_CART')!,
-            style: Theme.of(context).textTheme.headline5!.copyWith(
+            style: Theme.of(context).textTheme.headlineSmall!.copyWith(
                 color: colors.primary, fontWeight: FontWeight.normal)));
   }
 
@@ -6618,7 +6618,7 @@ class StateCart extends State<Cart> with TickerProviderStateMixin {
       padding: EdgeInsetsDirectional.only(top: 30.0, start: 30.0, end: 30.0),
       child: Text(getTranslated(context, 'CART_DESC')!,
           textAlign: TextAlign.center,
-          style: Theme.of(context).textTheme.headline6!.copyWith(
+          style: Theme.of(context).textTheme.titleLarge!.copyWith(
                 color: Theme.of(context).colorScheme.lightBlack2,
                 fontWeight: FontWeight.normal,
               )),
@@ -6646,7 +6646,7 @@ class StateCart extends State<Cart> with TickerProviderStateMixin {
                 textAlign: TextAlign.center,
                 style: Theme.of(context)
                     .textTheme
-                    .headline6!
+                    .titleLarge!
                     .copyWith(color: Colors.white70))),
         onPressed: () {
           Navigator.of(context).pushNamedAndRemoveUntil(
@@ -6876,15 +6876,15 @@ class StateCart extends State<Cart> with TickerProviderStateMixin {
       placeOrder('');
     } else if (payMethod == getTranslated(context, 'RAZORPAY_LBL'))
       razorpayPayment();
-    else if (payMethod == getTranslated(context, 'PAYSTACK_LBL'))
-      paystackPayment(context);
+    // else if (payMethod == getTranslated(context, 'PAYSTACK_LBL'))
+    //   paystackPayment(context);
     else if (payMethod == getTranslated(context, 'FLUTTERWAVE_LBL'))
       flutterwavePayment();
     else if (payMethod == getTranslated(context, 'STRIPE_LBL'))
       razorpayPayment();
     // stripePayment();
-    else if (payMethod == getTranslated(context, 'PAYTM_LBL'))
-      paytmPayment();
+    // else if (payMethod == getTranslated(context, 'PAYTM_LBL'))
+    //   paytmPayment();
     /*  else if (payMethod ==
                                                         getTranslated(
                                                             context, 'GPAY')) {
@@ -7078,94 +7078,94 @@ class StateCart extends State<Cart> with TickerProviderStateMixin {
     }
   }
 
-  void paytmPayment() async {
-    String? paymentResponse;
-    context.read<CartProvider>().setProgress(true);
-
-    String orderId = DateTime.now().millisecondsSinceEpoch.toString();
-
-    String callBackUrl = (payTesting
-            ? 'https://securegw-stage.paytm.in'
-            : 'https://securegw.paytm.in') +
-        '/theia/paytmCallback?ORDER_ID=' +
-        orderId;
-    var parameter = {
-      AMOUNT: totalPrice.toString(),
-      USER_ID: CUR_USERID,
-      ORDER_ID: orderId
-    };
-
-    try {
-      final response = await post(
-        getPytmChecsumkApi,
-        body: parameter,
-        headers: headers,
-      );
-
-      var getdata = json.decode(response.body);
-
-      bool error = getdata["error"];
-
-      if (!error) {
-        String txnToken = getdata["txn_token"];
-
-        setState(() {
-          paymentResponse = txnToken;
-        });
-        // orderId, mId, txnToken, txnAmount, callback
-        print(
-            "para are $paytmMerId # $orderId # $txnToken # ${totalPrice.toString()} # $callBackUrl  $payTesting");
-        var paytmResponse = Paytm.payWithPaytm(
-            callBackUrl: callBackUrl,
-            mId: paytmMerId!,
-            orderId: orderId,
-            txnToken: txnToken,
-            txnAmount: totalPrice.toString(),
-            staging: payTesting);
-        paytmResponse.then((value) {
-          print("valie is $value");
-          value.forEach((key, value) {
-            print("key is $key");
-            print("value is $value");
-          });
-          context.read<CartProvider>().setProgress(false);
-          _placeOrder = true;
-          setState(() {});
-          checkoutState!(() {
-            if (value['error']) {
-              paymentResponse = value['errorMessage'];
-
-              if (value['response'] != null)
-                addTransaction(value['response']['TXNID'], orderId,
-                    value['response']['STATUS'] ?? '', paymentResponse, false);
-            } else {
-              if (value['response'] != null) {
-                paymentResponse = value['response']['STATUS'];
-                if (paymentResponse == "TXN_SUCCESS")
-                  placeOrder(value['response']['TXNID']);
-                else
-                  addTransaction(
-                      value['response']['TXNID'],
-                      orderId,
-                      value['response']['STATUS'],
-                      value['errorMessage'] ?? '',
-                      false);
-              }
-            }
-            setSnackbar(paymentResponse!, _checkscaffoldKey);
-          });
-        });
-      } else {
-        checkoutState!(() {
-          _placeOrder = true;
-        });
-        context.read<CartProvider>().setProgress(false);
-        setSnackbar(getdata["message"], _checkscaffoldKey);
-      }
-    } catch (e) {
-      print(e);
-    }
-  }
+  // void paytmPayment() async {
+  //   String? paymentResponse;
+  //   context.read<CartProvider>().setProgress(true);
+  //
+  //   String orderId = DateTime.now().millisecondsSinceEpoch.toString();
+  //
+  //   String callBackUrl = (payTesting
+  //           ? 'https://securegw-stage.paytm.in'
+  //           : 'https://securegw.paytm.in') +
+  //       '/theia/paytmCallback?ORDER_ID=' +
+  //       orderId;
+  //   var parameter = {
+  //     AMOUNT: totalPrice.toString(),
+  //     USER_ID: CUR_USERID,
+  //     ORDER_ID: orderId
+  //   };
+  //
+  //   try {
+  //     final response = await post(
+  //       getPytmChecsumkApi,
+  //       body: parameter,
+  //       headers: headers,
+  //     );
+  //
+  //     var getdata = json.decode(response.body);
+  //
+  //     bool error = getdata["error"];
+  //
+  //     if (!error) {
+  //       String txnToken = getdata["txn_token"];
+  //
+  //       setState(() {
+  //         paymentResponse = txnToken;
+  //       });
+  //       // orderId, mId, txnToken, txnAmount, callback
+  //       print(
+  //           "para are $paytmMerId # $orderId # $txnToken # ${totalPrice.toString()} # $callBackUrl  $payTesting");
+  //       var paytmResponse = Paytm.payWithPaytm(
+  //           callBackUrl: callBackUrl,
+  //           mId: paytmMerId!,
+  //           orderId: orderId,
+  //           txnToken: txnToken,
+  //           txnAmount: totalPrice.toString(),
+  //           staging: payTesting);
+  //       paytmResponse.then((value) {
+  //         print("valie is $value");
+  //         value.forEach((key, value) {
+  //           print("key is $key");
+  //           print("value is $value");
+  //         });
+  //         context.read<CartProvider>().setProgress(false);
+  //         _placeOrder = true;
+  //         setState(() {});
+  //         checkoutState!(() {
+  //           if (value['error']) {
+  //             paymentResponse = value['errorMessage'];
+  //
+  //             if (value['response'] != null)
+  //               addTransaction(value['response']['TXNID'], orderId,
+  //                   value['response']['STATUS'] ?? '', paymentResponse, false);
+  //           } else {
+  //             if (value['response'] != null) {
+  //               paymentResponse = value['response']['STATUS'];
+  //               if (paymentResponse == "TXN_SUCCESS")
+  //                 placeOrder(value['response']['TXNID']);
+  //               else
+  //                 addTransaction(
+  //                     value['response']['TXNID'],
+  //                     orderId,
+  //                     value['response']['STATUS'],
+  //                     value['errorMessage'] ?? '',
+  //                     false);
+  //             }
+  //           }
+  //           setSnackbar(paymentResponse!, _checkscaffoldKey);
+  //         });
+  //       });
+  //     } else {
+  //       checkoutState!(() {
+  //         _placeOrder = true;
+  //       });
+  //       context.read<CartProvider>().setProgress(false);
+  //       setSnackbar(getdata["message"], _checkscaffoldKey);
+  //     }
+  //   } catch (e) {
+  //     print(e);
+  //   }
+  // }
 
   Future<void> placeOrder(String? tranId) async {
     _isNetworkAvail = await isNetworkAvailable();
@@ -7373,37 +7373,37 @@ class StateCart extends State<Cart> with TickerProviderStateMixin {
     }
   }
 
-  paystackPayment(BuildContext context) async {
-    context.read<CartProvider>().setProgress(true);
-
-    String? email = context.read<SettingProvider>().email;
-
-    Charge charge = Charge()
-      ..amount = totalPrice.toInt()
-      ..reference = _getReference()
-      ..email = email;
-
-    try {
-      CheckoutResponse response = await paystackPlugin.checkout(
-        context,
-        method: CheckoutMethod.card,
-        charge: charge,
-      );
-      if (response.status) {
-        placeOrder(response.reference);
-      } else {
-        setSnackbar(response.message, _checkscaffoldKey);
-        if (mounted)
-          setState(() {
-            _placeOrder = true;
-          });
-        context.read<CartProvider>().setProgress(false);
-      }
-    } catch (e) {
-      context.read<CartProvider>().setProgress(false);
-      rethrow;
-    }
-  }
+  // paystackPayment(BuildContext context) async {
+  //   context.read<CartProvider>().setProgress(true);
+  //
+  //   String? email = context.read<SettingProvider>().email;
+  //
+  //   Charge charge = Charge()
+  //     ..amount = totalPrice.toInt()
+  //     ..reference = _getReference()
+  //     ..email = email;
+  //
+  //   try {
+  //     CheckoutResponse response = await paystackPlugin.checkout(
+  //       context,
+  //       method: CheckoutMethod.card,
+  //       charge: charge,
+  //     );
+  //     if (response.status) {
+  //       placeOrder(response.reference);
+  //     } else {
+  //       setSnackbar(response.message, _checkscaffoldKey);
+  //       if (mounted)
+  //         setState(() {
+  //           _placeOrder = true;
+  //         });
+  //       context.read<CartProvider>().setProgress(false);
+  //     }
+  //   } catch (e) {
+  //     context.read<CartProvider>().setProgress(false);
+  //     rethrow;
+  //   }
+  // }
 
   String _getReference() {
     String platform;
@@ -7513,7 +7513,7 @@ class StateCart extends State<Cart> with TickerProviderStateMixin {
                               addressList[selectedAddress!].country! +
                               ", " +
                               addressList[selectedAddress!].pincode!,
-                          style: Theme.of(context).textTheme.caption!.copyWith(
+                          style: Theme.of(context).textTheme.bodySmall!.copyWith(
                               color: Theme.of(context).colorScheme.lightBlack),
                         ),
                         Padding(
@@ -7524,7 +7524,7 @@ class StateCart extends State<Cart> with TickerProviderStateMixin {
                                 addressList[selectedAddress!].mobile!,
                                 style: Theme.of(context)
                                     .textTheme
-                                    .caption!
+                                    .bodySmall!
                                     .copyWith(
                                         color: Theme.of(context)
                                             .colorScheme
@@ -7864,7 +7864,7 @@ class StateCart extends State<Cart> with TickerProviderStateMixin {
                               getTranslated(context, 'CONFIRM_ORDER')!,
                               style: Theme.of(this.context)
                                   .textTheme
-                                  .subtitle1!
+                                  .titleMedium!
                                   .copyWith(
                                       color: Theme.of(context)
                                           .colorScheme
@@ -7885,7 +7885,7 @@ class StateCart extends State<Cart> with TickerProviderStateMixin {
                                     getTranslated(context, 'SUBTOTAL')!,
                                     style: Theme.of(context)
                                         .textTheme
-                                        .subtitle2!
+                                        .titleSmall!
                                         .copyWith(
                                             color: Theme.of(context)
                                                 .colorScheme
@@ -7897,7 +7897,7 @@ class StateCart extends State<Cart> with TickerProviderStateMixin {
                                         oriPrice.toStringAsFixed(2),
                                     style: Theme.of(context)
                                         .textTheme
-                                        .subtitle2!
+                                        .titleSmall!
                                         .copyWith(
                                             color: Theme.of(context)
                                                 .colorScheme
@@ -7914,7 +7914,7 @@ class StateCart extends State<Cart> with TickerProviderStateMixin {
                                     getTranslated(context, 'DELIVERY_CHARGE')!,
                                     style: Theme.of(context)
                                         .textTheme
-                                        .subtitle2!
+                                        .titleSmall!
                                         .copyWith(
                                             color: Theme.of(context)
                                                 .colorScheme
@@ -7926,7 +7926,7 @@ class StateCart extends State<Cart> with TickerProviderStateMixin {
                                         dCharge.toStringAsFixed(2),
                                     style: Theme.of(context)
                                         .textTheme
-                                        .subtitle2!
+                                        .titleSmall!
                                         .copyWith(
                                             color: Theme.of(context)
                                                 .colorScheme
@@ -7945,7 +7945,7 @@ class StateCart extends State<Cart> with TickerProviderStateMixin {
                                               context, 'PROMO_CODE_DIS_LBL')!,
                                           style: Theme.of(context)
                                               .textTheme
-                                              .subtitle2!
+                                              .titleSmall!
                                               .copyWith(
                                                   color: Theme.of(context)
                                                       .colorScheme
@@ -7961,7 +7961,7 @@ class StateCart extends State<Cart> with TickerProviderStateMixin {
                                           // promoAmt.toStringAsFixed(2),
                                           style: Theme.of(context)
                                               .textTheme
-                                              .subtitle2!
+                                              .titleSmall!
                                               .copyWith(
                                                   color: Theme.of(context)
                                                       .colorScheme
@@ -7980,7 +7980,7 @@ class StateCart extends State<Cart> with TickerProviderStateMixin {
                                           getTranslated(context, 'WALLET_BAL')!,
                                           style: Theme.of(context)
                                               .textTheme
-                                              .subtitle2!
+                                              .titleSmall!
                                               .copyWith(
                                                   color: Theme.of(context)
                                                       .colorScheme
@@ -7993,7 +7993,7 @@ class StateCart extends State<Cart> with TickerProviderStateMixin {
                                           // usedBal.toStringAsFixed(2),
                                           style: Theme.of(context)
                                               .textTheme
-                                              .subtitle2!
+                                              .titleSmall!
                                               .copyWith(
                                                   color: Theme.of(context)
                                                       .colorScheme
@@ -8014,7 +8014,7 @@ class StateCart extends State<Cart> with TickerProviderStateMixin {
                                       getTranslated(context, 'TOTAL_PRICE')!,
                                       style: Theme.of(context)
                                           .textTheme
-                                          .subtitle2!
+                                          .titleSmall!
                                           .copyWith(
                                               color: Theme.of(context)
                                                   .colorScheme
@@ -8043,7 +8043,7 @@ class StateCart extends State<Cart> with TickerProviderStateMixin {
                                   child: TextField(
                                     controller: noteC,
                                     style:
-                                        Theme.of(context).textTheme.subtitle2,
+                                        Theme.of(context).textTheme.titleSmall,
                                     decoration: InputDecoration(
                                       contentPadding:
                                           EdgeInsets.symmetric(horizontal: 10),
@@ -8119,7 +8119,7 @@ class StateCart extends State<Cart> with TickerProviderStateMixin {
                               getTranslated(context, 'BANKTRAN')!,
                               style: Theme.of(this.context)
                                   .textTheme
-                                  .subtitle1!
+                                  .titleMedium!
                                   .copyWith(
                                       color: Theme.of(context)
                                           .colorScheme
@@ -8130,7 +8130,7 @@ class StateCart extends State<Cart> with TickerProviderStateMixin {
                         Padding(
                             padding: EdgeInsets.fromLTRB(20.0, 0, 20.0, 0),
                             child: Text(getTranslated(context, 'BANK_INS')!,
-                                style: Theme.of(context).textTheme.caption)),
+                                style: Theme.of(context).textTheme.bodySmall)),
                         Padding(
                           padding: const EdgeInsets.symmetric(
                               horizontal: 20.0, vertical: 10),
@@ -8138,7 +8138,7 @@ class StateCart extends State<Cart> with TickerProviderStateMixin {
                             getTranslated(context, 'ACC_DETAIL')!,
                             style: Theme.of(context)
                                 .textTheme
-                                .subtitle2!
+                                .titleSmall!
                                 .copyWith(
                                     color: Theme.of(context)
                                         .colorScheme
@@ -8153,7 +8153,7 @@ class StateCart extends State<Cart> with TickerProviderStateMixin {
                             getTranslated(context, 'ACCNAME')! +
                                 " : " +
                                 acName!,
-                            style: Theme.of(context).textTheme.subtitle2,
+                            style: Theme.of(context).textTheme.titleSmall,
                           ),
                         ),
                         Padding(
@@ -8162,7 +8162,7 @@ class StateCart extends State<Cart> with TickerProviderStateMixin {
                           ),
                           child: Text(
                             getTranslated(context, 'ACCNO')! + " : " + acNo!,
-                            style: Theme.of(context).textTheme.subtitle2,
+                            style: Theme.of(context).textTheme.titleSmall,
                           ),
                         ),
                         Padding(
@@ -8173,7 +8173,7 @@ class StateCart extends State<Cart> with TickerProviderStateMixin {
                             getTranslated(context, 'BANKNAME')! +
                                 " : " +
                                 bankName!,
-                            style: Theme.of(context).textTheme.subtitle2,
+                            style: Theme.of(context).textTheme.titleSmall,
                           ),
                         ),
                         Padding(
@@ -8184,7 +8184,7 @@ class StateCart extends State<Cart> with TickerProviderStateMixin {
                             getTranslated(context, 'BANKCODE')! +
                                 " : " +
                                 bankNo!,
-                            style: Theme.of(context).textTheme.subtitle2,
+                            style: Theme.of(context).textTheme.titleSmall,
                           ),
                         ),
                         Padding(
@@ -8195,7 +8195,7 @@ class StateCart extends State<Cart> with TickerProviderStateMixin {
                             getTranslated(context, 'EXTRADETAIL')! +
                                 " : " +
                                 exDetails!,
-                            style: Theme.of(context).textTheme.subtitle2,
+                            style: Theme.of(context).textTheme.titleSmall,
                           ),
                         )
                       ]),

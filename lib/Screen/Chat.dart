@@ -3,7 +3,7 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:isolate';
 import 'dart:ui';
-import 'package:downloads_path_provider_28/downloads_path_provider_28.dart';
+// import 'package:downloads_path_provider_28/downloads_path_provider_28.dart';
 import 'package:eshop_multivendor/Provider/SettingProvider.dart';
 import 'package:flutter_downloader/flutter_downloader.dart';
 import 'package:http/http.dart' as http;
@@ -60,7 +60,7 @@ class _ChatState extends State<Chat> {
   }
 
   static void downloadCallback(
-      String id, DownloadTaskStatus status, int progress) {
+      String id, int status, int progress) {
     final SendPort send =
         IsolateNameServer.lookupPortByName('downloader_send_port')!;
     send.send([id, status, progress]);
@@ -227,8 +227,13 @@ class _ChatState extends State<Chat> {
         Directory target = await getApplicationDocumentsDirectory();
         _filePath = target.path.toString();
       } else {
-        Directory? downloadsDirectory =
-            await (DownloadsPathProvider.downloadsDirectory);
+        // Directory? downloadsDirectory =
+        //     await (DownloadsPathProvider.downloadsDirectory);
+        Directory? downloadsDirectory = await getDownloadsDirectory();
+        if (downloadsDirectory == null) {
+          downloadsDirectory = await getExternalStorageDirectory();
+        }
+
         _filePath = downloadsDirectory!.path.toString();
       }
 
@@ -292,8 +297,13 @@ class _ChatState extends State<Chat> {
       Directory target = await getApplicationDocumentsDirectory();
       _filePath = target.path.toString();
     } else {
-      Directory? downloadsDirectory =
-          await (DownloadsPathProvider.downloadsDirectory);
+      // Directory? downloadsDirectory =
+      //     await (DownloadsPathProvider.downloadsDirectory);
+      Directory? downloadsDirectory = await getDownloadsDirectory();
+      if (downloadsDirectory == null) {
+        downloadsDirectory = await getExternalStorageDirectory();
+      }
+
       _filePath = downloadsDirectory!.path.toString();
     }
   }

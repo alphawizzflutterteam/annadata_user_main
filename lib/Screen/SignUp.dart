@@ -13,7 +13,8 @@ import 'package:flutter/services.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:http/http.dart';
-import 'package:image_picker_gallery_camera/image_picker_gallery_camera.dart';
+import 'package:image_picker/image_picker.dart';
+// import 'package:image_picker_gallery_camera/image_picker_gallery_camera.dart';
 import 'package:provider/provider.dart';
 import '../Helper/AppBtn.dart';
 import '../Helper/Color.dart';
@@ -189,6 +190,7 @@ class _SignUpPageState extends State<SignUp> with TickerProviderStateMixin {
       request.fields[FRNDCODE] = referController.text.toString();
       // var pic = await MultipartFile.fromPath("bank_pass", bankImg.path);
       // request.files.add(pic);
+      print('signupkjbvkhkh:_____${request.fields}______');
       var response = await request.send();
       var responseData = await response.stream.toBytes();
       var responseString = String.fromCharCodes(responseData);
@@ -197,7 +199,6 @@ class _SignUpPageState extends State<SignUp> with TickerProviderStateMixin {
       print(request.fields);
       print(responseString);
       var getdata = json.decode(responseString);
-      print("${getdata}>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>");
       // var data = {
       //   // MOBILE: mobile,
       //   MOBILE: "9999999999",
@@ -221,9 +222,9 @@ class _SignUpPageState extends State<SignUp> with TickerProviderStateMixin {
       await buttonController!.reverse();
       if (!error) {
         // setSnackbar(getTranslated(context, 'REGISTER_SUCCESS_MSG')!);
-        Fluttertoast.showToast(msg: getTranslated(context, 'REGISTER_SUCCESS_MSG')!,
-            backgroundColor: colors.primary
-        );
+        Fluttertoast.showToast(
+            msg: getTranslated(context, 'REGISTER_SUCCESS_MSG')!,
+            backgroundColor: colors.primary);
         var i = getdata["data"][0];
 
         id = i[ID];
@@ -242,6 +243,7 @@ class _SignUpPageState extends State<SignUp> with TickerProviderStateMixin {
         SettingProvider settingProvider = context.read<SettingProvider>();
         settingProvider.saveUserDetail(id!, name, email, mobile, city, area,
             address, pincode, latitude, longitude, "", context);
+        print('pincode:_____${pincode}______');
 
         Navigator.pushNamedAndRemoveUntil(context, "/home", (r) => false);
       } else {
@@ -260,7 +262,7 @@ class _SignUpPageState extends State<SignUp> with TickerProviderStateMixin {
       child: Align(
         alignment: Alignment.topLeft,
         child: Text(getTranslated(context, 'USER_REGISTER_DETAILS')!,
-            style: Theme.of(context).textTheme.subtitle1!.copyWith(
+            style: Theme.of(context).textTheme.titleMedium!.copyWith(
                 color: colors.primary,
                 fontWeight: FontWeight.bold,
                 fontSize: 25)),
@@ -304,7 +306,7 @@ class _SignUpPageState extends State<SignUp> with TickerProviderStateMixin {
             size: 17,
           ),
           hintText: getTranslated(context, 'NAMEHINT_LBL'),
-          hintStyle: Theme.of(context).textTheme.subtitle2!.copyWith(
+          hintStyle: Theme.of(context).textTheme.titleSmall!.copyWith(
               color: Theme.of(context).colorScheme.fontColor,
               fontWeight: FontWeight.normal),
           // filled: true,
@@ -361,7 +363,7 @@ class _SignUpPageState extends State<SignUp> with TickerProviderStateMixin {
             size: 17,
           ),
           hintText: getTranslated(context, 'EMAILHINT_LBL'),
-          hintStyle: Theme.of(context).textTheme.subtitle2!.copyWith(
+          hintStyle: Theme.of(context).textTheme.titleSmall!.copyWith(
               color: Theme.of(context).colorScheme.fontColor,
               fontWeight: FontWeight.normal),
           // filled: true,
@@ -410,7 +412,7 @@ class _SignUpPageState extends State<SignUp> with TickerProviderStateMixin {
             size: 17,
           ),
           hintText: getTranslated(context, 'REFER'),
-          hintStyle: Theme.of(context).textTheme.subtitle2!.copyWith(
+          hintStyle: Theme.of(context).textTheme.titleSmall!.copyWith(
               color: Theme.of(context).colorScheme.fontColor,
               fontWeight: FontWeight.normal),
           // filled: true,
@@ -480,7 +482,7 @@ class _SignUpPageState extends State<SignUp> with TickerProviderStateMixin {
             //   size: 17,
             // ),
             hintText: getTranslated(context, 'PASSHINT_LBL'),
-            hintStyle: Theme.of(context).textTheme.subtitle2!.copyWith(
+            hintStyle: Theme.of(context).textTheme.titleSmall!.copyWith(
                 color: Theme.of(context).colorScheme.fontColor,
                 fontWeight: FontWeight.normal),
             // filled: true,
@@ -568,12 +570,13 @@ class _SignUpPageState extends State<SignUp> with TickerProviderStateMixin {
       btnAnim: buttonSqueezeanimation,
       btnCntrl: buttonController,
       onBtnSelected: () async {
-        if(genderSelect==null){
-          Fluttertoast.showToast(msg: getTranslated(context, 'PLEASE_SELECT_GENDER')!,
-              backgroundColor: colors.primary,
+        if (genderSelect == null) {
+          Fluttertoast.showToast(
+            msg: getTranslated(context, 'PLEASE_SELECT_GENDER')!,
+            backgroundColor: colors.primary,
           );
-        }else
-         validateAndSubmit();
+        } else
+          validateAndSubmit();
       },
     );
   }
@@ -588,7 +591,7 @@ class _SignUpPageState extends State<SignUp> with TickerProviderStateMixin {
         mainAxisAlignment: MainAxisAlignment.center,
         children: <Widget>[
           Text(getTranslated(context, 'ALREADY_A_CUSTOMER')!,
-              style: Theme.of(context).textTheme.caption!.copyWith(
+              style: Theme.of(context).textTheme.bodySmall!.copyWith(
                   color: Theme.of(context).colorScheme.fontColor,
                   fontWeight: FontWeight.normal)),
           InkWell(
@@ -599,7 +602,7 @@ class _SignUpPageState extends State<SignUp> with TickerProviderStateMixin {
               },
               child: Text(
                 getTranslated(context, 'LOG_IN_LBL')!,
-                style: Theme.of(context).textTheme.caption!.copyWith(
+                style: Theme.of(context).textTheme.bodySmall!.copyWith(
                     color: Theme.of(context).colorScheme.fontColor,
                     decoration: TextDecoration.underline,
                     fontWeight: FontWeight.normal),
@@ -791,7 +794,7 @@ class _SignUpPageState extends State<SignUp> with TickerProviderStateMixin {
                       setPass(),
                       gender(),
                       // getDob(),
-                       setRefer(),
+                      setRefer(),
                       //showPass(),
                       //birthDate(),
                       // InkWell(
@@ -909,61 +912,59 @@ class _SignUpPageState extends State<SignUp> with TickerProviderStateMixin {
     );
   }
 
-  Future getImage(context, ImgSource source) async {
-    print("dsafsadfasd");
-    var image = await ImagePickerGC.pickImage(
-        enableCloseButton: true,
-        closeIcon: Icon(
-          Icons.close,
-          color: Colors.red,
-          size: 12,
-        ),
-        context: context,
-        source: source,
-        barrierDismissible: true,
-        cameraIcon: Icon(
-          Icons.camera_alt,
-          color: Colors.red,
-        ), //cameraIcon and galleryIcon can change. If no icon provided default icon will be present
-        cameraText: Text(
-          "From Camera",
-          style: TextStyle(color: Colors.red),
-        ),
-        galleryText: Text(
-          "From Gallery",
-          style: TextStyle(color: Colors.blue),
-        ));
-    setState(() {
-      bankImg = image;
-    });
-  }
+  // Future getImage(context, Image source) async {
+  //   print("dsafsadfasd");
+  //   var image = await ImagePickerGC.pickImage(
+  //       enableCloseButton: true,
+  //       closeIcon: Icon(
+  //         Icons.close,
+  //         color: Colors.red,
+  //         size: 12,
+  //       ),
+  //       context: context,
+  //       source: source,
+  //       barrierDismissible: true,
+  //       cameraIcon: Icon(
+  //         Icons.camera_alt,
+  //         color: Colors.red,
+  //       ), //cameraIcon and galleryIcon can change. If no icon provided default icon will be present
+  //       cameraText: Text(
+  //         "From Camera",
+  //         style: TextStyle(color: Colors.red),
+  //       ),
+  //       galleryText: Text(
+  //         "From Gallery",
+  //         style: TextStyle(color: Colors.blue),
+  //       ));
+  //   setState(() {
+  //     bankImg = image;
+  //   });
+  // }
+
 
   _selectDate(BuildContext context) async {
     final DateTime? selected = await showDatePicker(
-      context: context,
-      initialDate: selectedDate,
-      firstDate: DateTime(1970),
-      lastDate: DateTime.now(),
-      builder: ( context,  child){
-        return Theme(
-          data: Theme.of(context).copyWith(
-            colorScheme: ColorScheme.light(
-              primary: Color(0xffFF00FF), // header background color
-              onPrimary: Colors.black, // header text color
-              onSurface: Colors.black, // body text color
-            ),
-            textButtonTheme: TextButtonThemeData(
-              style: TextButton.styleFrom(
-                primary: Colors.black, // button text color
+        context: context,
+        initialDate: selectedDate,
+        firstDate: DateTime(1970),
+        lastDate: DateTime.now(),
+        builder: (context, child) {
+          return Theme(
+            data: Theme.of(context).copyWith(
+              colorScheme: ColorScheme.light(
+                primary: Color(0xffFF00FF), // header background color
+                onPrimary: Colors.black, // header text color
+                onSurface: Colors.black, // body text color
+              ),
+              textButtonTheme: TextButtonThemeData(
+                style: TextButton.styleFrom(
+                  foregroundColor: Colors.black, // button text color
+                ),
               ),
             ),
-          ),
-          child: child!,
-        );
-      }
-
-
-    );
+            child: child!,
+          );
+        });
     if (selected != null && selected != selectedDate)
       setState(() {
         selectedDate = selected;
